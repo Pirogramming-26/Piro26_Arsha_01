@@ -100,3 +100,38 @@
 .faq-answer p {
   margin: 0;
 }
+/* ==============================
+   FAQ 반응형 (태블릿 / 모바일)
+============================== */
+@media (max-width: 768px) {
+  .faq_list {
+    gap: 12px;
+  }
+
+  .faq_question {
+    padding: 16px 18px;
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .faq_answer {
+    padding: 0 18px 16px 50px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .faq_question {
+    padding: 14px 14px;
+    font-size: 14px;
+  }
+
+  .faq_icon {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .faq_answer {
+    padding: 0 14px 14px 44px;
+  }
+}
