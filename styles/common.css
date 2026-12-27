@@ -64,6 +64,18 @@ header nav {
     font-weight: 400;
 }
 
+/* 공통 섹션 레이아웃 */
+section {
+    padding: 60px 0;
+}
+
+/* 공통 컨테이너 */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
 /* 공통 섹션 제목 */
 .section_title {
     text-align: center;
@@ -109,4 +121,35 @@ header nav {
     font-size: 16px;
     font-weight: 400;
     color: var(--color-text);
+}
+
+/* 반응형 컨테이너 */
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
 }
