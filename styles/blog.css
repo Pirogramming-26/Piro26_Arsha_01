@@ -1,0 +1,102 @@
+/* ==============================
+   FAQ Section
+============================== */
+.faq {
+  background-color: var(--color-background);
+}
+
+.faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* 개별 질문 카드 */
+.faq-item {
+  background-color: var(--color-white);
+  border-radius: 4px;
+  box-shadow: var(--shadow-blog);
+  overflow: hidden;
+}
+
+/* 질문 영역 (summary) */
+.faq-question {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-heading);
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* 브라우저 기본 삼각형(▶) 숨기기 */
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  color: var(--color-primary);
+}
+
+/* 왼쪽 동그란 물음표 아이콘 */
+.faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 가운데 질문 텍스트 */
+.faq-text {
+  flex: 1;
+}
+
+/* 오른쪽 화살표 (CSS로 꺾쇠 모양 제작) */
+.faq-arrow {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-right: 2px solid var(--color-heading);
+  border-bottom: 2px solid var(--color-heading);
+  transform: rotate(45deg);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.faq-arrow:hover {
+  border-color: var(--color-primary);
+}
+
+/* 질문이 열렸을 때(open) 스타일 변경 */
+.faq-item[open] .faq-question {
+  color: var(--color-primary);
+}
+
+.faq-item[open] .faq-arrow {
+  transform: rotate(-45deg);
+  border-color: var(--color-primary);
+}
+
+/* 답변 영역 */
+.faq-answer {
+  padding: 0 24px 20px 58px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.faq-answer p {
+  margin: 0;
+}
