@@ -11,6 +11,7 @@
 
 .portfolio .container .section_title h2 {
     padding-bottom: 20px;
+    
 }
 
 .portfolio .portfolio-main {}
@@ -19,13 +20,41 @@
     display: none;
 }
 
-.portfolio #portfolio-all {}
+.portfolio #portfolio-all:checked ~ .portfolio-tabs label[for="portfolio-all"]{
+    background:var(--color-primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+}
+.portfolio #portfolio-app:checked ~ .portfolio-tabs label[for="portfolio-app"]{
+    background:var(--color-primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+}
+.portfolio #portfolio-app:checked ~ .portfolio-imglayout .portfolio-img:not(.portfolio-app) {
+    display:none;
+}
+.portfolio #portfolio-card:checked ~ .portfolio-imglayout .portfolio-img:not(.portfolio-card) {
+    display:none;
+}
+.portfolio #portfolio-web:checked ~ .portfolio-imglayout .portfolio-img:not(.portfolio-web) {
+    display:none;
+}
+.portfolio #portfolio-card:checked ~ .portfolio-tabs label[for="portfolio-card"]{
+    background:var(--color-primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+}
+.portfolio #portfolio-web:checked ~ .portfolio-tabs label[for="portfolio-web"]{
+    background:var(--color-primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+}
 
-.portfolio #portfolio-app {}
 
-.portfolio #portfolio-card {}
-
-.portfolio #portfolio-web {}
 
 .portfolio .portfolio-tabs {
     display: flex;
@@ -38,19 +67,17 @@
 }
 
 .portfolio .portfolio-tabs>label {
-    background: var(--color-primary);
     padding: 10px 25px;
     border-radius: 25px;
-    color: white;
+    color: black;
 }
 
-.portfolio .portfolio-tabs>label:nth-child(1) {}
+.portfolio .portfolio-tabs label[for="portfolio-all"]{}
+.portfolio .portfolio-tabs label[for="portfolio-app"] {}
+.portfolio .portfolio-tabs label[for="portfolio-card"] {}
+.portfolio .portfolio-tabs label[for="portfolio-web"] {}
 
-.portfolio .portfolio-tabs>label:nth-child(2) {}
 
-.portfolio .portfolio-tabs>label:nth-child(3) {}
-
-.portfolio .portfolio-tabs>label:nth-child(4) {}
 
 .portfolio .portfolio-imglayout {
     column-count: 3;
@@ -69,6 +96,7 @@
     height: auto;
     display: block;
 }
+
 
 .portfolio .portfolio-img .portfolio-img-bar {
     display: flex;
