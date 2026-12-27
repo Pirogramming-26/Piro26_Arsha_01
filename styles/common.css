@@ -32,3 +32,24 @@
     font-style: normal;
     font-display: swap;
 }
+
+/* 공통 폰트 설정 */
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* 제목 */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Jost', sans-serif;
+    line-height: 1.2;
+}
+
+/* 내비게이션 */
+header nav {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
