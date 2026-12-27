@@ -133,6 +133,43 @@ section {
     color: var(--color-text);
 }
 
+/* 공통 버튼 */
+.btn_primary,
+.btn_outline {
+    display: inline-block;
+    text-align: center;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* 배경색 버튼 */
+.btn_primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 10px 30px;
+}
+
+.btn_primary:hover {
+    background-color: #3d97c2;
+}
+
+/* 테두리 버튼 */
+.btn_outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 35px 10px;
+}
+
+.btn_outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
 /* 반응형 컨테이너 */
 @media (min-width: 576px) {
     .container {
