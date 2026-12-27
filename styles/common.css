@@ -1,3 +1,13 @@
+/* 공통 색상 */
+:root {
+    --color-primary: #47b2e4;
+    --color-heading: #37517e;
+    --color-text: #444444;
+    --color-background: #f5f6f8;
+    --color-white: #ffffff;
+    --color-divider: #b5b5b5;
+}
+
 /* Open Sans */
 @font-face {
     font-family: 'Open Sans';
@@ -64,7 +74,7 @@ header nav {
     position: relative;
     font-size: 32px;
     font-weight: 700;
-    color: #37517e;
+    color: var(--color-heading);
     text-transform: uppercase;
     margin-bottom: 20px;
     padding-bottom: 20px;
@@ -76,7 +86,7 @@ header nav {
     position: absolute;
     width: 160px;
     height: 1px;
-    background-color: #b5b5b5;
+    background-color: var(--color-divider);
     bottom: 1px;
     left: 50%;
     transform: translateX(-50%);
@@ -88,14 +98,15 @@ header nav {
     position: absolute;
     width: 60px;
     height: 3px;
-    background-color: #47b2e4;
+    background-color: var(--color-primary);
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
 }
 
+/* 공통 섹션 설명 */
 .section_title p {
     font-size: 16px;
     font-weight: 400;
-    color: #444444;
+    color: var(--color-text);
 }
