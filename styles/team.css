@@ -193,3 +193,12 @@
 .pricing-na img {
     opacity: 0.4;
 }
+
+.pricing-featured {
+    border-top-color: var(--color-primary);
+}
+
+.pricing-featured .btn_outline {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
