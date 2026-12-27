@@ -14,7 +14,10 @@
     
 }
 
-.portfolio .portfolio-main {}
+.portfolio .portfolio-main {
+    container-type: inline-size;
+    
+}
 
 .portfolio .portfolio-main>input[type="radio"] {
     display: none;
@@ -32,15 +35,7 @@
     padding: 10px 25px;
     border-radius: 25px;
 }
-.portfolio #portfolio-app:checked ~ .portfolio-imglayout .portfolio-img:not(.portfolio-app) {
-    display:none;
-}
-.portfolio #portfolio-card:checked ~ .portfolio-imglayout .portfolio-img:not(.portfolio-card) {
-    display:none;
-}
-.portfolio #portfolio-web:checked ~ .portfolio-imglayout .portfolio-img:not(.portfolio-web) {
-    display:none;
-}
+
 .portfolio #portfolio-card:checked ~ .portfolio-tabs label[for="portfolio-card"]{
     background:var(--color-primary);
     color: white;
@@ -53,24 +48,33 @@
     padding: 10px 25px;
     border-radius: 25px;
 }
-.portfolio #portfolio-web:checked ~ .portfolio-imglayout {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-    align-items: start;
-}
-.portfolio #portfolio-img7 {
-    order: 1;
+
+.portfolio #portfolio-app:checked
+~ .portfolio-imglayout .portfolio-img:not(.portfolio-app),
+
+.portfolio #portfolio-card:checked
+~ .portfolio-imglayout .portfolio-img:not(.portfolio-card),
+
+.portfolio #portfolio-web:checked
+~ .portfolio-imglayout .portfolio-img:not(.portfolio-web) {
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: scale(0);
+
+    transition: transform 0.4s ease,
+                opacity 0.4s ease,
+                visibility 0s linear 0.4s,
+                left 0s linear 0.4s,
+                top 0s linear 0.4s;
 }
 
-.portfolio #portfolio-img8 {
-    order: 2;
+.portfolio :is(#portfolio-app, #portfolio-card, #portfolio-web):checked
+~ .portfolio-imglayout {
+    height: var(--large-h);
 }
-
-.portfolio #portfolio-img9 {
-    order: 3;
-}
-
 
 
 .portfolio .portfolio-tabs {
@@ -87,35 +91,120 @@
     padding: 10px 25px;
     border-radius: 25px;
     color: black;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .portfolio .portfolio-tabs label[for="portfolio-all"]{}
-.portfolio .portfolio-tabs label[for="portfolio-app"] {}
+.portfolio .portfolio-tabs label[for="portfolio-app"] {
+
+}
 .portfolio .portfolio-tabs label[for="portfolio-card"] {}
 .portfolio .portfolio-tabs label[for="portfolio-web"] {}
 
 
-
 .portfolio .portfolio-imglayout {
-    column-count: 3;
-    column-gap: 20px;
+    position: relative;
+    overflow: hidden;
 
+    --gap: 20px;
+
+    --w: calc((100cqw - 2 * var(--gap)) / 3);
+
+    --small-h: calc(var(--w) * 2 / 3);
+    --large-h: calc(var(--w) * 4 / 3);
+
+    --step-x: calc(var(--w) + var(--gap));
+    --step-y: calc(var(--small-h) + var(--gap));
+
+    height: calc(4 * var(--small-h) + 3 * var(--gap));
+
+    transition: height 0.4s ease;
 }
 
 .portfolio .portfolio-imglayout .portfolio-img {
-    position: relative;
+    position: absolute;
     overflow: hidden;
-    width: 100%;
-    break-inside: avoid;
-    margin-bottom: 20px;
-    
-}
 
+    width: var(--w);
+
+    left: calc(var(--col) * var(--step-x));
+    top: var(--y);
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: scale(1);
+    transform-origin: center center;
+
+    transition: left 0.4s ease,
+                top 0.4s ease,
+                transform 0.4s ease,
+                opacity 0.4s ease,
+                visibility 0s;
+}
 
 .portfolio .portfolio-img>img {
     width: 100%;
     height: auto;
     display: block;
+}
+
+.portfolio #portfolio-img1 {
+    --col: 0;
+    --y: 0px;
+    --filter-col: 0;
+}
+
+.portfolio #portfolio-img2 {
+    --col: 1;
+    --y: var(--step-y);
+    --filter-col: 1;
+}
+
+.portfolio #portfolio-img3 {
+    --col: 1;
+    --y: calc(2 * var(--step-y));
+    --filter-col: 2;
+}
+.portfolio #portfolio-img4 {
+    --col: 1;
+    --y: 0px;
+    --filter-col: 0;
+}
+
+.portfolio #portfolio-img5 {
+    --col: 2;
+    --y: var(--step-y);
+    --filter-col: 1;
+}
+
+.portfolio #portfolio-img6 {
+    --col: 2;
+    --y: calc(var(--large-h) + var(--small-h) + 2 * var(--gap));
+    --filter-col: 2;
+}
+
+.portfolio #portfolio-img7 {
+    --col: 2;
+    --y: 0px;
+    --filter-col: 0;
+}
+
+.portfolio #portfolio-img8 {
+    --col: 0;
+    --y: calc(var(--large-h) + var(--gap));
+    --filter-col: 1;
+}
+
+.portfolio #portfolio-img9 {
+    --col: 1;
+    --y: calc(3 * var(--step-y));
+    --filter-col: 2;
+}
+.portfolio :is(#portfolio-app, #portfolio-card, #portfolio-web):checked
+~ .portfolio-imglayout .portfolio-img {
+    --col: var(--filter-col);
+    --y: 0px;
 }
 
 .portfolio .portfolio-img:hover .portfolio-img-bar{
