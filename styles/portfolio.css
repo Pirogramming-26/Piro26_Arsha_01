@@ -99,14 +99,18 @@
 .portfolio .portfolio-imglayout {
     column-count: 3;
     column-gap: 20px;
+
 }
 
 .portfolio .portfolio-imglayout .portfolio-img {
     position: relative;
+    overflow: hidden;
     width: 100%;
     break-inside: avoid;
     margin-bottom: 20px;
+    
 }
+
 
 .portfolio .portfolio-img>img {
     width: 100%;
@@ -114,6 +118,11 @@
     display: block;
 }
 
+.portfolio .portfolio-img:hover .portfolio-img-bar{
+    transform: translateY(0); 
+    opacity:1;
+    visibility: visible;
+}
 
 .portfolio .portfolio-img .portfolio-img-bar {
     display: flex;
@@ -126,6 +135,10 @@
     right: 0;
     width: 100%;
     background-color: rgba(255, 255, 255, 0.9);
+    opacity:0;
+    visibility:hidden;
+    transition: transform 0.3s, opacity 0.3s,visibility 0.3s;
+    transform: translateY(100%);
 }
 
 .portfolio .portfolio-img-bar-info {}
@@ -134,10 +147,12 @@
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--color-heading);
+    margin-bottom: 10px;
 }
 
 .portfolio .portfolio-img-bar-info .portfolio-img-bar-info2 {
     font-size: 1.1rem;
+    margin-top: 10px;
 }
 
 .portfolio .portfolio-img-bar .portfolio-img-bar-icon {
