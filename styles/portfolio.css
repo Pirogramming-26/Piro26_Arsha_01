@@ -53,6 +53,23 @@
     padding: 10px 25px;
     border-radius: 25px;
 }
+.portfolio #portfolio-web:checked ~ .portfolio-imglayout {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    align-items: start;
+}
+.portfolio #portfolio-img7 {
+    order: 1;
+}
+
+.portfolio #portfolio-img8 {
+    order: 2;
+}
+
+.portfolio #portfolio-img9 {
+    order: 3;
+}
 
 
 
