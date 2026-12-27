@@ -1,11 +1,21 @@
-/* 공통 색상 */
 :root {
+    /* 공통 색상 */
     --color-primary: #47b2e4;
     --color-heading: #37517e;
     --color-text: #444444;
     --color-background: #f5f6f8;
     --color-white: #ffffff;
     --color-divider: #b5b5b5;
+
+    /* 그림자 변수 */
+    --shadow-why-us: 0 5px 25px rgba(0, 0, 0, 0.1);
+    --shadow-services: 0 5px 90px rgba(0, 0, 0, 0.1);
+    --shadow-work-process: 0 5px 20px rgba(68, 68, 68, 0.08);
+    --shadow-team: 0 2px 15px rgba(0, 0, 0, 0.1);
+    --shadow-pricing: 0 3px 20px -2px rgba(0, 0, 0, 0.1);
+    --shadow-blog: 0 2px 20px rgba(0, 0, 0, 0.1);
+    --shadow-contact: 0 0 20px rgba(0, 0, 0, 0.1);
+    --shadow-newsletter: 0 2px 25px rgba(0, 0, 0, 0.1);
 }
 
 /* Open Sans */
