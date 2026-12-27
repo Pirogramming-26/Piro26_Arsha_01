@@ -122,6 +122,17 @@
     background-color: var(--color-background);
 }
 
+.pricing-list {
+    display: grid;
+    gap: 24px;
+}
+
+@media (min-width: 992px) {
+    .pricing-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 .pricing-card {
     padding: 60px 40px;
     border-top: 4px solid var(--color-background);
