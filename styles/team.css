@@ -1,3 +1,14 @@
+.team-list {
+    display: grid;
+    gap: 24px;
+}
+
+@media (min-width: 992px) {
+    .team-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 .team-card {
     display: flex;
     align-items: flex-start;
