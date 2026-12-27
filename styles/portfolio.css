@@ -1,5 +1,6 @@
 .portfolio {}
 
+
 #portfolio {}
 
 .portfolio .container {}
@@ -7,6 +8,10 @@
 .portfolio .container .portfolio-top {}
 
 .portfolio .container .section_title {}
+
+.portfolio .container .section_title h2 {
+    padding-bottom: 20px;
+}
 
 .portfolio .portfolio-main {}
 
@@ -47,14 +52,23 @@
 
 .portfolio .portfolio-tabs>label:nth-child(4) {}
 
-.portfolio .portfolio-imglayout {}
+.portfolio .portfolio-imglayout {
+    column-count: 3;
+    column-gap: 20px;
+}
 
 .portfolio .portfolio-imglayout .portfolio-img {
     position: relative;
-    width: 400px;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: 20px;
 }
 
-.portfolio .portfolio-img>img {}
+.portfolio .portfolio-img>img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
 
 .portfolio .portfolio-img .portfolio-img-bar {
     display: flex;
