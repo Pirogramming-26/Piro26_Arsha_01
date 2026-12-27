@@ -53,3 +53,49 @@ header nav {
     font-size: 15px;
     font-weight: 400;
 }
+
+/* 공통 섹션 제목 */
+.section_title {
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+.section_title h2 {
+    position: relative;
+    font-size: 32px;
+    font-weight: 700;
+    color: #37517e;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+
+/* 회색 구분선 */
+.section_title h2::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 1px;
+    background-color: #b5b5b5;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 파란색 구분선 */
+.section_title h2::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 3px;
+    background-color: #47b2e4;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section_title p {
+    font-size: 16px;
+    font-weight: 400;
+    color: #444444;
+}
