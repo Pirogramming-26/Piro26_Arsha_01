@@ -1,6 +1,5 @@
 /* ==============================
-   FAQ Section
-============================== */
+  /*FAQ Section START!*/
 .faq {
   background-color: var(--color-background);
 }
@@ -102,7 +101,6 @@
 }
 /* ==============================
    FAQ 반응형 (태블릿 / 모바일)
-============================== */
 @media (max-width: 768px) {
   .faq_list {
     gap: 12px;
@@ -133,5 +131,131 @@
 
   .faq_answer {
     padding: 0 14px 14px 44px;
+  }
+}
+/* Newsletter Section START */
+.newsletter {
+  background-color: var(--color-background);
+  padding: 80px 0 0; /* 하단 이미지가 바닥에 딱 붙도록 bottom 0 */
+  overflow:hidden;
+  margin-top: 60px;
+}
+
+.newsletter-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  max-width: 1000px;
+  margin: 0 48px;
+  padding: 0 16px;
+}
+
+/* 왼쪽 텍스트 영역 */
+.newsletter-content {
+  flex: 1;
+  max-width: 1100px;
+  padding-bottom: 30px;
+  margin: 0 auto; /* 이미지가 바닥에 붙으므로 텍스트만 아래 여백 유지 */
+}
+
+.newsletter-content h2 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.newsletter-content p {
+  font-size: 16px;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* 이메일 입력창 + Subscribe 버튼 묶음 */
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  max-width: 460px;
+  border-radius: 50px;
+  overflow: hidden;
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-white);
+}
+
+.newsletter-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 24px;
+  font-size: 15px;
+  color: var(--color-text);
+  background-color: transparent;
+}
+
+.newsletter-input::placeholder {
+  color: #999;
+}
+
+.newsletter-btn {
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 32px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+.newsletter-btn:hover {
+  background-color: #3a9cd0;
+}
+
+/* 오른쪽 인물 이미지 영역 */
+.newsletter-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  line-height: 0;
+}
+
+.newsletter-image img {
+  height: auto;
+  display: block;
+  max-width: 300px
+}
+
+/* 반응형 (태블릿 / 모바일) */
+@media (max-width: 768px) {
+  .newsletter-box {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 0 0 0 20px;
+    margin: 0 auto;
+  }
+
+  .newsletter-content {
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 10px;
+  }
+
+  .newsletter-content h2 {
+    font-size: 30px;
+  }
+
+  .newsletter-form {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .newsletter-image {
+    justify-content: center;
   }
 }
