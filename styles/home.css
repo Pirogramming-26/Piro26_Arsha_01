@@ -733,12 +733,12 @@
     content: "";
     position: absolute;
     left: 0;
-    top: 0.75em;
+    top: 50%;
     transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    background: url('../images/img-home/check1.png') no-repeat center;
-    background-size: contain;
+    width: 18px;
+    height: 18px;
+    background-color: var(--color-primary);
+    mask: url('../images/img-home/check-circle.svg') no-repeat center / contain;
 }
 
 .process-card:hover {
