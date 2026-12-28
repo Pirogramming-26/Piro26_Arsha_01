@@ -46,6 +46,42 @@
 
 }
 
+.portfolio .portfolio-tabs label[for="portfolio-all"] {
+    transition: background 0.2s, color 0.2s;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-all"]:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-app"] {
+    transition: background 0.2s, color 0.2s;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-app"]:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-card"] {
+    transition: background 0.2s, color 0.2s;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-card"]:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-web"] {
+    transition: background 0.3s, color 0.3s;
+}
+
+.portfolio .portfolio-tabs label[for="portfolio-web"]:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
 .portfolio #portfolio-app:checked~.portfolio-imglayout .portfolio-img:not(.portfolio-app),
 
 .portfolio #portfolio-card:checked~.portfolio-imglayout .portfolio-img:not(.portfolio-card),
@@ -85,6 +121,7 @@
     border-radius: 25px;
     color: black;
     transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
 }
 
 .portfolio .portfolio-tabs label[for="portfolio-all"] {}
@@ -219,7 +256,7 @@
     left: 0;
     right: 0;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.85);
     opacity: 0;
     visibility: hidden;
     transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
@@ -254,6 +291,7 @@
     mask-repeat: no-repeat;
     mask-position: center;
     margin: 0 3px;
+    transition: background 0.3s;
 
 }
 
@@ -261,13 +299,290 @@
     mask-image: url(../images/img-portfolio/portfolio-icon-zoom.png);
 }
 
+.portfolio .portfolio-img-bar .portfolio-img-bar-icon a:hover {
+    background: var(--color-primary);
+}
+
 .portfolio .portfolio-img-bar-icon a.portfolio-img-bar-icon2 {
     mask-image: url(../images/img-portfolio/portfolio-icon-link.png);
     mask-size: 80%;
 }
 
+.portfolio .zoom-portfolio-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+    overflow: clip;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
+}
+
+.portfolio .zoom-portfolio-gallery:has(.zoom-portfolio-img:target, .portfolio-zoom-out:target) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0s;
+}
+/* 확대 갤러리 이미지 등장 및 퇴장 효과 */
+.portfolio .zoom-portfolio-gallery .zoom-portfolio-img {
+    scale: 0.7;
+    transform-origin: center center;
+    transition: scale 0.3s ease;
+}
+.portfolio .zoom-portfolio-gallery:has(
+    .zoom-portfolio-img:target,
+    .portfolio-zoom-out:target
+) .zoom-portfolio-img {
+    scale: 1;
+}
+/* 갤러리가 닫힐 때 좌우 이동 방지 */
+.portfolio .zoom-portfolio-gallery:not(:has(
+    .zoom-portfolio-img:target,
+    .portfolio-zoom-out:target
+)) .zoom-portfolio-img-div {
+    transform: translateX(0);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
+}
+
+.portfolio .zoom-portfolio-img {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    pointer-events: none;
+
+}
+
+.portfolio .zoom-portfolio-img:is(:target, :has(.portfolio-zoom-out:target)) {
+    pointer-events: auto;
+    z-index: 1;
+}
+
+
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-img-div {
+    display: grid;
+    width: fit-content;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100vw);
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        visibility 0s linear 0.35s;
+}
+
+.portfolio .zoom-portfolio-img:has(~ .zoom-portfolio-img:target, ~ .zoom-portfolio-img .portfolio-zoom-out:target) .zoom-portfolio-img-div {
+    transform: translateX(-100vw);
+}
+
+.portfolio .zoom-portfolio-img:is(:target, :has(.portfolio-zoom-out:target)) .zoom-portfolio-img-div {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        visibility 0s;
+}
+
+.portfolio .zoom-portfolio-img:is(:target, :has(.portfolio-zoom-out:target))~.zoom-portfolio-img .zoom-portfolio-img-div {
+    transform: translateX(100vw);
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-img-div img {
+    width: auto;
+    height: auto;
+    max-width: 80vw;
+    max-height: calc(100dvh - 100px);
+    display: block;
+    transition: transform 0.3s ease;
+  
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-img-div p {
+    background: white;
+    width: 100%;
+    padding: 30px;
+    font-size: 1.2rem;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.portfolio .zoom-portfolio-img>a {
+
+    color: white;
+    font-size: 3rem;
+    padding: 5px 15px;
+
+    cursor: pointer;
+}
+
+/* 기본적으로 버튼 숨기기 */
+.portfolio .zoom-portfolio-img>a {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* 현재 선택된 이미지의 버튼만 표시 */
+.portfolio .zoom-portfolio-img:is(:target, :has(.portfolio-zoom-out:target))>a {
+    z-index: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 비활성화된 화살표 */
+.portfolio .zoom-portfolio-img:is(:target, :has(.portfolio-zoom-out:target))>a.disabled {
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* 이미지와 축소 링크를 같은 칸에 배치 */
+.portfolio .zoom-portfolio-img-div>a {
+    grid-area: 1 / 1;
+    padding: 0;
+    background: transparent;
+    font-size: 0;
+    cursor: zoom-in;
+}
+
+.portfolio .zoom-portfolio-img-div .portfolio-zoom-out {
+    display: none;
+    cursor: zoom-out;
+}
+
+.portfolio .zoom-portfolio-img-div .portfolio-zoom-out:target {
+    display: block;
+    z-index: 1;
+    transform: scale(1.6);
+}
+
+.portfolio .zoom-portfolio-img-div:has(.portfolio-zoom-out:target) img {
+    transform: scale(1.6);
+}
+
+.portfolio .portfolio-zoom-out:target~.zoom-portfolio-img-bar {
+    visibility: hidden;
+}
+
+.portfolio .zoom-portfolio-img:has(.portfolio-zoom-out:target)>a {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* 마우스 환경에서는 세로 이미지 3개만 추가 확대 */
+@media (hover: hover) and (pointer: fine) {
+    .portfolio .zoom-portfolio-img:not(#zoom-portfolio-img1, #zoom-portfolio-img5, #zoom-portfolio-img8) {
+        & .portfolio-zoom-in {
+            pointer-events: none;
+            cursor: default;
+        }
+
+        & .portfolio-zoom-out:target {
+            display: none;
+        }
+
+        & img {
+            transform: none;
+        }
+
+        & .zoom-portfolio-img-bar {
+            visibility: inherit;
+        }
+    }
+}
+
+.portfolio .portfolio-zoom-check {
+    display: none;
+}
+
+.portfolio .portfolio-zoom-label {
+    display: block;
+    cursor: zoom-in;
+}
+.portfolio .portfolio-zoom-check:checked
++ .portfolio-zoom-label img {
+    transform: scale(1.6);
+}
+.portfolio .portfolio-zoom-check:checked
++ .portfolio-zoom-label {
+    cursor: zoom-out;
+}
+.portfolio .portfolio-zoom-check:checked
+~ .zoom-portfolio-img-bar {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #ccc;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0.7;
+    transition: opacity 0.3s, background-color 0.3s;
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-close:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-prev-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 20px;
+    font-size: 3rem;
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-next-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+    font-size: 3rem;
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-next-arrow:target {}
+
 /* 태블릿 - 2열 */
 @media (max-width: 991.98px) {
+
+    .portfolio .zoom-portfolio-gallery {
+        container-type: inline-size;
+    }
+
+    .portfolio .zoom-portfolio-img:not(#zoom-portfolio-img1, #zoom-portfolio-img5, #zoom-portfolio-img8) .zoom-portfolio-img-div img {
+        max-width: 100cqw;
+    }
+
+    .portfolio .zoom-portfolio-img :is(.zoom-portfolio-prev-arrow, .zoom-portfolio-next-arrow) {
+        padding: 6px 12px;
+        font-size: 1.5rem;
+        background: rgba(0, 0, 0, 0.32);
+        border-radius: 4px;
+    }
 
     .portfolio .portfolio-imglayout {
         --w: calc((100cqw - var(--gap)) / 2);
@@ -371,6 +686,37 @@
 /* 모바일 - 1열 */
 @media (max-width: 575.98px) {
 
+    .portfolio .zoom-portfolio-gallery {
+        background: #000;
+    }
+
+    .portfolio .zoom-portfolio-img :is(.zoom-portfolio-prev-arrow, .zoom-portfolio-next-arrow) {
+        display: none;
+    }
+
+    /* 이미지 크기와 관계없이 화면 하단에 제목 배치 */
+    .portfolio .zoom-portfolio-img .zoom-portfolio-img-div {
+        width: 100%;
+        height: 100%;
+        place-content: center;
+    }
+
+    .portfolio .zoom-portfolio-img .zoom-portfolio-img-div img {
+        max-width: 100cqw;
+        max-height: 92dvh;
+    }
+
+    .portfolio .zoom-portfolio-img .zoom-portfolio-img-div p {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        padding: 48px 30px calc(64px + env(safe-area-inset-bottom));
+        font-size: 1rem;
+        color: white;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.6) 50%, #000);
+        pointer-events: none;
+    }
+
     .portfolio .portfolio-imglayout {
         --w: 100cqw;
 
@@ -472,5 +818,31 @@
     .portfolio .portfolio-tabs>label {
         padding: 8px 14px;
         font-size: 14px;
+    }
+}
+
+@keyframes portfolioFadeUp {
+    from {
+        opacity: 0.4;
+        transform: translateY(150px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@supports (animation-trigger: --portfolio-enter play-once) {
+    .portfolio .portfolio-top,
+    .portfolio .portfolio-tabs,
+    .portfolio .portfolio-imglayout {
+        timeline-trigger: --portfolio-enter view() entry 20% exit 100%;
+        trigger-scope: --portfolio-enter;
+
+        animation: portfolioFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --portfolio-enter play-once;
     }
 }
