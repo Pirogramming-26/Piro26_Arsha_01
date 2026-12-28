@@ -280,39 +280,50 @@
 }
 
 .newsletter-image img {
-  height: auto;
-  display: block;
-  max-width: 300px
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
 }
 
 /* 반응형 (태블릿 / 모바일) */
 @media (max-width: 768px) {
-  .newsletter-box {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-    padding: 0 0 0 20px;
-    margin: 0 auto;
-  }
+    .newsletter-box {
+        flex-direction: column;
+        text-align: center;
+        gap: 70px;
+        padding: 0 48px;
+        margin: 0 auto;
+    }
 
-  .newsletter-content {
-    width: 100%;
-    max-width: 100%;
-    padding-bottom: 10px;
-  }
+    .newsletter-content {
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 0;
+    }
 
-  .newsletter-content h2 {
-    font-size: 30px;
-  }
+    .newsletter-content h2 {
+        font-size: 40px;
+    }
 
-  .newsletter-form {
-    width: 100%;
-    margin: 0 auto;
-  }
+    .newsletter-content p {
+        font-size: 17px;
+        line-height: 1.5;
+    }
 
-  .newsletter-image {
-    justify-content: center;
-  }
+    .newsletter-form {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .newsletter-input {
+        min-width: 0;
+    }
+
+    .newsletter-image {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 @keyframes newsletterPlaceIn {
@@ -365,123 +376,172 @@
 /* ===================================
    Recent Blog Posts Section
    =================================== */
+/* Recent Blog Posts */
 .recent-blog {
-  background-color: var(--color-background);
+    background-color: #f5f6f8;
 }
 
-/* 3열 카드 그리드 */
+/* 카드 레이아웃 */
 .blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 24px;
 }
 
-/* 개별 카드 */
 .blog-card {
-  background-color: var(--color-white);
-  box-shadow: var(--shadow-blog);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
+    position: relative;
+    height: 100%;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-blog);
 }
 
-/* 이미지 영역 (틀 넘침 방지) + 날짜 뱃지 */
+/* 이미지 */
 .blog-img-wrap {
-  position: relative;
-  overflow: hidden; /* 조건 2: 확대된 이미지가 틀 밖으로 나가지 않게 잘라줌 */
+    position: relative;
+    overflow: hidden;
 }
 
 .blog-img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s;
 }
 
-/* 조건 2: 카드에 마우스 올리면 이미지 살짝 확대 */
-.blog-card:hover .blog-img {
-  transform: scale(1.08);
-}
-
+/* 날짜 */
 .blog-date {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 6px 12px;
-  text-transform: uppercase;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 6px 12px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
 }
 
-/* 카드 하단 텍스트 영역 */
+/* 카드 본문 */
 .blog-content {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
 }
 
 .blog-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-heading);
-  margin-bottom: 16px;
-  transition: color 0.3s ease;
+    margin-bottom: 15px;
+    font-family: 'Jost', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-heading);
+    transition: color 0.3s;
 }
 
-/* 작성자 / 카테고리 정보 */
+/* 작성자 및 카테고리 */
 .blog-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--color-text);
-  padding-bottom: 16px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--color-divider);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.blog-author,
+.blog-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(68, 68, 68, 0.5);
 }
 
 .blog-meta .divider {
-  color: var(--color-divider);
+    padding: 0 16px;
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.5);
 }
 
-/* Read More 링크 */
+/* 작성자 및 카테고리 아이콘 */
+.blog-author::before,
+.blog-category::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+}
+
+.blog-author::before {
+    mask: url('../images/blog-icons/person.svg')
+          no-repeat center / contain;
+}
+
+.blog-category::before {
+    mask: url('../images/blog-icons/folder2.svg')
+          no-repeat center / contain;
+}
+
+/* 구분선 */
+.blog-content hr {
+    width: 100%;
+    height: 1px;
+    margin: 20px 0;
+    border: none;
+    background-color: rgba(68, 68, 68, 0.2);
+}
+
+/* Read More */
 .blog-read-more {
-  margin-top: auto; /* 카드 제목 길이가 달라도 Read More를 맨 아래로 일정하게 정렬 */
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-text);
-  text-decoration: none;
-  transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(68, 68, 68, 0.6);
+    text-decoration: none;
+    transition: color 0.3s;
 }
 
-/* 조건 3: 카드에 마우스 올리면 제목과 Read More가 primary 컬러로 변경 */
+.blog-read-more::before {
+    content: "";
+    order: 1;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: url('../images/blog-icons/arrow-right.svg')
+          no-repeat center / contain;
+}
+
+/* 카드 전체 클릭 영역 */
+.blog-read-more::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Hover */
+.blog-card:hover .blog-img {
+    transform: scale(1.1);
+}
+
 .blog-card:hover .blog-title,
 .blog-card:hover .blog-read-more {
-  color: var(--color-primary);
+    color: var(--color-primary);
 }
 
-/* 반응형 (태블릿 / 모바일) */
-@media (max-width: 992px) {
-  .blog-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* 반응형 */
+@media (max-width: 1199.98px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-@media (max-width: 768px) {
-  .blog-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .blog-img {
-    height: 220px;
-  }
+@media (max-width: 767.98px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
 }
