@@ -308,6 +308,11 @@
     mask-size: 80%;
 }
 
+/* 확대 갤러리 활성화 시 배경 스크롤 방지 */
+html:has(.zoom-portfolio-gallery :is(.zoom-portfolio-img, .portfolio-zoom-out):target) {
+    overflow: hidden;
+}
+
 .portfolio .zoom-portfolio-gallery {
     position: fixed;
     inset: 0;
