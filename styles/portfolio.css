@@ -316,11 +316,46 @@
     background: rgba(0, 0, 0, 0.92);
     overflow: clip;
 
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
 }
 
 .portfolio .zoom-portfolio-gallery:has(.zoom-portfolio-img:target, .portfolio-zoom-out:target) {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0s;
+}
+/* 확대 갤러리 이미지 등장 및 퇴장 효과 */
+.portfolio .zoom-portfolio-gallery .zoom-portfolio-img {
+    scale: 0.7;
+    transform-origin: center center;
+    transition: scale 0.3s ease;
+}
+.portfolio .zoom-portfolio-gallery:has(
+    .zoom-portfolio-img:target,
+    .portfolio-zoom-out:target
+) .zoom-portfolio-img {
+    scale: 1;
+}
+/* 갤러리가 닫힐 때 좌우 이동 방지 */
+.portfolio .zoom-portfolio-gallery:not(:has(
+    .zoom-portfolio-img:target,
+    .portfolio-zoom-out:target
+)) .zoom-portfolio-img-div {
+    transform: translateX(0);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
 }
 
 .portfolio .zoom-portfolio-img {
