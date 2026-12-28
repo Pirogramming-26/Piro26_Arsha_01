@@ -108,8 +108,54 @@
 .faq-answer p {
   margin: 0;
 }
-/* ============================== 
-FAQ 반응형 (태블릿 / 모바일) */
+
+@keyframes faqFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-trigger: --faq-enter play-once) {
+    #faq .section_title,
+    #faq .faq-item {
+        timeline-trigger: --faq-enter view() entry 20% exit 100%;
+        trigger-scope: --faq-enter;
+
+        animation: faqFadeUp 0.5s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --faq-enter play-once;
+    }
+
+    #faq .faq-item:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    #faq .faq-item:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    #faq .faq-item:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    #faq .faq-item:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    #faq .faq-item:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+}
+
+/* FAQ 반응형 (태블릿 / 모바일) */
+
 @media (max-width: 768px) {
   .faq-list {
     gap: 12px;
@@ -146,7 +192,7 @@ FAQ 반응형 (태블릿 / 모바일) */
 .newsletter {
   background-color: var(--color-background);
   padding: 80px 0 0; /* 하단 이미지가 바닥에 딱 붙도록 bottom 0 */
-  overflow:hidden;
+  overflow: clip;
   margin-top: 60px;
 }
 
@@ -266,5 +312,52 @@ FAQ 반응형 (태블릿 / 모바일) */
 
   .newsletter-image {
     justify-content: center;
+  }
+}
+
+@keyframes newsletterPlaceIn {
+    from {
+        opacity: 0;
+        transform: translateY(-40px) scale(1.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes newsletterFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@supports (animation-trigger: --newsletter-enter play-once) {
+    #newsletter {
+        timeline-trigger: --newsletter-enter view() entry 30% exit 100%;
+        trigger-scope: --newsletter-enter;
+    }
+
+    #newsletter .newsletter-image {
+    animation: newsletterPlaceIn 0.6s ease-out 0.3s both;
+    animation-trigger: --newsletter-enter play-once;
+  }
+
+  #newsletter .newsletter-content h2,
+  #newsletter .newsletter-content p {
+    animation: newsletterFadeUp 0.6s ease-out 0.5s both;
+    animation-trigger: --newsletter-enter play-once;
+  }
+
+  #newsletter .newsletter-form {
+    animation: newsletterFadeUp 0.6s ease-out 0.7s both;
+    animation-trigger: --newsletter-enter play-once;
   }
 }

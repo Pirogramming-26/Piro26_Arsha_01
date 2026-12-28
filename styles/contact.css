@@ -188,3 +188,37 @@
         flex-direction: column;
     }
 }
+
+@keyframes contactFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-trigger: --contact-enter play-once) {
+    #contact .section_title,
+    #contact .contact-info,
+    #contact .contact-form {
+        timeline-trigger: --contact-enter view() entry 20% exit 100%;
+        trigger-scope: --contact-enter;
+
+        animation: contactFadeUp 0.5s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --contact-enter play-once;
+    }
+
+    #contact .contact-info {
+        animation-delay: 0.1s;
+    }
+
+    #contact .contact-form {
+        animation-delay: 0.2s;
+    }
+}

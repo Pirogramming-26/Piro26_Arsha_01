@@ -118,6 +118,49 @@
     }
 }
 
+@keyframes teamFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-trigger: --team-enter play-once) {
+    #team .section_title,
+    #team .team-card {
+        timeline-trigger: --team-enter view() entry 20% exit 100%;
+        trigger-scope: --team-enter;
+
+        animation: teamFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --team-enter play-once;
+    }
+
+    #team .team-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    #team .team-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    #team .team-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    #team .team-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+}
+
+/* Pricing */
+
 #pricing {
     background-color: var(--color-background);
 }
@@ -203,6 +246,62 @@
     background-color: var(--color-primary);
     color: var(--color-white);
 }
+
+@keyframes pricingFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes pricingZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@supports (animation-trigger: --pricing-enter play-once) {
+    #pricing .section_title,
+    #pricing .pricing-card {
+        timeline-trigger: --pricing-enter view() entry 20% exit 100%;
+        trigger-scope: --pricing-enter;
+
+        animation: pricingFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --pricing-enter play-once;
+    }
+
+    #pricing .pricing-card {
+    animation-name: pricingZoomIn;
+    animation-duration: 0.5s;
+    }
+
+    #pricing .pricing-card:nth-child(1) {
+    animation-delay: 0s;
+    }
+
+    #pricing .pricing-card:nth-child(2) {
+    animation-delay: 0.1s;
+    }
+
+    #pricing .pricing-card:nth-child(3) {
+    animation-delay: 0.2s;
+    }
+}
+
+/* Testimonials */
 
 .testimonials-slider {
     overflow: hidden;
@@ -351,4 +450,38 @@
 
 .testimonials-bullets li:nth-child(5) {
     animation-delay: 21.8s;
+}
+
+@keyframes testimonialsFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-trigger: --testimonials-enter play-once) {
+    #testimonials .section_title,
+    #testimonials .testimonials-slider,
+    #testimonials .testimonials-bullets {
+        timeline-trigger: --testimonials-enter view() entry 20% exit 100%;
+        trigger-scope: --testimonials-enter;
+
+        animation: testimonialsFadeUp 0.5s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --testimonials-enter play-once;
+    }
+
+    #testimonials .testimonials-slider {
+        animation-delay: 0.1s;
+    }
+
+    #testimonials .testimonials-bullets {
+        animation-delay: 0.2s;
+    }
 }
