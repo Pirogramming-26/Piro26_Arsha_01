@@ -460,6 +460,7 @@ html {
 
 /* Navigation Active */
 body:not(:has(:target)) #header nav .home-link,
+body:has(#mobile-menu:target) #header nav .home-link,
 body:has(#home:target) #header nav .home-link,
 body:has(#about:target) #header nav a[href="#about"],
 body:has(#services:target) #header nav a[href="#services"],
