@@ -297,7 +297,7 @@ html {
 
     /* 기존 헤더 요소 숨김 */
     #header .container:has(#mobile-menu:target) .header-hamburger {
-        visibility: hidden;
+        display: none;
     }
 
     /* 메뉴 오버레이 */
