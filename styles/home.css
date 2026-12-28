@@ -209,3 +209,323 @@
         transform: translateX(calc(-800% / var(--visible)));
     }
 }
+
+/* About Us */
+#about {
+    background-color: var(--color-white);
+    color: var(--color-text);
+}
+
+.about-content {
+    display: flex;
+    gap: 30px;
+}
+
+.about-left,
+.about-right {
+    flex: 1;
+}
+
+.about-content p {
+    margin-bottom: 16px;
+}
+
+.about-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 10px;
+}
+
+.about-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    background: url('../images/home-checkimages.png') no-repeat center;
+    background-size: contain;
+}
+
+.about-right .btn_outline {
+    border-radius: 6px;
+    border-width: 2px;
+}
+
+.about-arrow {
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.about-right .btn_outline:hover .about-arrow {
+    transform: translateX(8px);
+}
+
+@media (max-width: 991px) {
+    .about-content {
+        flex-direction: column;
+    }
+}
+
+@keyframes aboutFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#about {
+    view-timeline-name: --about-view;
+    view-timeline-axis: block;
+}
+
+#about .section_title,
+.about-left,
+.about-right {
+    animation: aboutFadeUp auto ease-out both;
+    animation-timeline: --about-view;
+}
+
+#about .section_title {
+    animation-range: entry 0% entry 30%;
+}
+
+.about-left {
+    animation-range: entry 15% entry 50%;
+}
+
+.about-right {
+    animation-range: entry 30% entry 70%;
+}
+
+/* why us */
+#why-us {
+    background-color: var(--color-background);
+}
+
+.why-us-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.why-us-content {
+    flex: 1.4;
+    min-width: 0;
+}
+
+.why-us-content h2 {
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--color-heading);
+    margin-bottom: 12px;
+}
+
+.why-us-description {
+    color: var(--color-text);
+    margin-bottom: 24px;
+}
+
+.why-us-image {
+    flex: 1;
+}
+
+.why-us-image img {
+    width: 100%;
+}
+
+.why-us-accordion details {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-why-us);
+    margin-bottom: 15px;
+    padding: 20px;
+}
+
+.why-us-accordion summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-heading);
+    transition: color 0.3s;
+}
+
+.why-us-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.why-us-accordion summary span {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.why-us-accordion summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+
+.why-us-accordion details[open] summary::after {
+    transform: rotate(-135deg);
+}
+
+.why-us-accordion summary:hover,
+.why-us-accordion details[open] summary {
+    color: var(--color-primary);
+}
+
+.why-us-accordion details p {
+    margin-top: 15px;
+    color: var(--color-text);
+}
+
+@media (max-width: 991px) {
+    .why-us-container {
+        flex-direction: column-reverse;
+    }
+}
+
+@keyframes whyUsZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#why-us {
+    view-timeline-name: --why-us-view;
+    view-timeline-axis: block;
+}
+
+.why-us-content h2,
+.why-us-description {
+    animation: aboutFadeUp auto ease-out both;
+    animation-timeline: --why-us-view;
+    animation-range: entry 0% entry 30%;
+}
+
+.why-us-image {
+    animation: whyUsZoomIn auto ease-out both;
+    animation-timeline: --why-us-view;
+    animation-range: entry 20% entry 55%;
+}
+
+.why-us-accordion {
+    animation: aboutFadeUp auto ease-out both;
+    animation-timeline: --why-us-view;
+    animation-range: entry 40% entry 75%;
+}
+
+
+/* skills */
+#skills {
+    background-color: var(--color-white);
+}
+
+.skills-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.skills-image,
+.skills-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.skills-image img {
+    width: 100%;
+}
+
+.skills-content h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 12px;
+}
+
+.skills-description {
+    font-style: italic;
+    color: var(--color-text);
+    margin-bottom: 24px;
+}
+
+.skill {
+    margin-bottom: 24px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-heading);
+    margin-bottom: 6px;
+}
+
+.skill-bar {
+    height: 10px;
+    background-color: var(--color-background);
+}
+
+.skill-fill {
+    height: 100%;
+    background-color: var(--color-heading);
+}
+
+@media (max-width: 991px) {
+    .skills-container {
+        flex-direction: column;
+    }
+}
+
+.skills-image,
+.skills-content {
+    animation: aboutFadeUp auto ease-out both;
+    animation-timeline: --skills-view;
+    animation-range: entry 0% entry 30%;
+}
+
+.skill-fill {
+    transform-origin: left;
+    animation: skillFill auto ease-out both;
+    animation-timeline: --skills-view;
+    animation-range: entry 65% entry 100%;
+}
+
+#skills {
+    view-timeline-name: --skills-view;
+    view-timeline-axis: block;
+}
+
+@keyframes skillFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
