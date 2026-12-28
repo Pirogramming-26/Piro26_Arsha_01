@@ -262,3 +262,62 @@
         width: 100%;
     }
 }
+
+/* Scroll To Top */
+html {
+    scroll-behavior: smooth;
+}
+
+.scroll-to-top {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    z-index: 99;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: background-color 0.4s;
+
+    animation-name: scrollTopShow;
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timing-function: ease-out;
+    animation-timeline: scroll(root block);
+    animation-range: 100px 400px;
+}
+
+.scroll-to-top img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+.scroll-to-top:hover {
+    background-color: rgba(71, 178, 228, 0.8);
+}
+
+@keyframes scrollTopShow {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        bottom: -15px;
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+        bottom: 15px;
+    }
+}
