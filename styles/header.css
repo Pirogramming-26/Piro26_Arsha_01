@@ -377,7 +377,7 @@ html {
 
     /* 하위 메뉴 */
     #mobile-menu details ul {
-        margin: 0 10px 10px;
+        margin: 10px 20px;
         padding: 10px 0;
         border: 1px solid rgba(0, 0, 0, 0.08);
         border-radius: 6px;
