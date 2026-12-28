@@ -203,11 +203,21 @@
     color: var(--color-white);
 }
 
+.testimonials-slier {
+    overflow: hidden;
+}
+
+.testimonials-track {
+    display: flex;
+}
+
 .testimonial-card {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    width: 100%;
+    flex-shrink: 0;
 }
 
 .testimonial-image {
