@@ -144,9 +144,10 @@ html {
     letter-spacing: 2px;
 }
 
-#header .main-header svg {
-    width: 12px;
-    height: 12px;
+#header .desktop-menu svg {
+    width: 20px;
+    height: 20px;
+    margin-inline: -4px;
 }
 
 /* Header Scroll Effect */
