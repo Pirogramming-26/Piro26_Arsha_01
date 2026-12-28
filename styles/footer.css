@@ -262,3 +262,63 @@
         width: 100%;
     }
 }
+
+/* Scroll To Top */
+html:has(.scroll-to-top:is(:active, :focus)) {
+    scroll-behavior: smooth;
+}
+
+.scroll-wrapper {
+    --show: 0;
+    animation: scrollCheck auto steps(1, end) both;
+    animation-timeline: scroll(root block);
+    animation-range: 100px 101px;
+}
+
+@keyframes scrollCheck {
+    from {
+        --show: 0;
+    }
+
+    to {
+        --show: 1;
+    }
+}
+
+.scroll-to-top {
+    position: fixed;
+    right: 15px;
+    bottom: -15px;
+    z-index: 99;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+@container style(--show: 1) {
+    .scroll-to-top {
+        opacity: 1;
+        visibility: visible;
+        bottom: 15px;
+    }
+}
+
+.scroll-to-top img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+}
+
+.scroll-to-top:hover {
+    background-color: rgba(71, 178, 228, 0.8);
+}
