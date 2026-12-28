@@ -31,18 +31,14 @@
   list-style: none;
   color: var(--color-heading);
   font-family: "Jost", sans-serif;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 500;
-  transition: color 0.3s ease;
+  transition: color 0.4s ease;
 }
 
 /* 브라우저 기본 삼각형(▶) 숨기기 */
 .faq-question::-webkit-details-marker {
   display: none;
-}
-
-.faq-question:hover {
-  color: var(--color-primary);
 }
 
 /* 왼쪽 동그란 물음표 아이콘 */
@@ -63,21 +59,23 @@
 /* 가운데 질문 텍스트 */
 .faq-text {
   flex: 1;
-}
-
-/* 오른쪽 화살표 (CSS로 꺾쇠 모양 제작) */
-.faq-arrow {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-right: 2px solid var(--color-heading);
-  border-bottom: 2px solid var(--color-heading);
-  transform: rotate(45deg);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: color 0.4s ease;
 }
 .faq-text:hover {
   color: var(--color-primary);
 }
+
+/* 오른쪽 화살표 (CSS로 꺾쇠 모양 제작) */
+.faq-arrow {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-right: 1.5px solid var(--color-heading);
+  border-bottom: 1.5px solid var(--color-heading);
+  transform: rotate(45deg);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
 .faq-arrow:hover {
   border-color: var(--color-primary);
 }
