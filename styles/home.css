@@ -970,6 +970,24 @@
     border-color: var(--color-primary);
 }
 
+@media (max-width: 1199px) {
+    #call-to-action .cta-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+    }
+
+    #call-to-action .cta-content {
+        width: 100%;
+    }
+
+    #call-to-action .cta-button {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}
+
 @supports (animation-trigger: --cta-enter play-once) {
     .cta-container {
         timeline-trigger: --cta-enter view() entry 20% exit 100%;
