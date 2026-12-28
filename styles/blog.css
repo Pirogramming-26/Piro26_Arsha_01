@@ -361,3 +361,127 @@
     animation-trigger: --newsletter-enter play-once;
   }
 }
+
+/* ===================================
+   Recent Blog Posts Section
+   =================================== */
+.recent-blog {
+  background-color: var(--color-background);
+}
+
+/* 3열 카드 그리드 */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* 개별 카드 */
+.blog-card {
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-blog);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 이미지 영역 (틀 넘침 방지) + 날짜 뱃지 */
+.blog-img-wrap {
+  position: relative;
+  overflow: hidden; /* 조건 2: 확대된 이미지가 틀 밖으로 나가지 않게 잘라줌 */
+}
+
+.blog-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* 조건 2: 카드에 마우스 올리면 이미지 살짝 확대 */
+.blog-card:hover .blog-img {
+  transform: scale(1.08);
+}
+
+.blog-date {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  text-transform: uppercase;
+}
+
+/* 카드 하단 텍스트 영역 */
+.blog-content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blog-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 16px;
+  transition: color 0.3s ease;
+}
+
+/* 작성자 / 카테고리 정보 */
+.blog-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.blog-meta .divider {
+  color: var(--color-divider);
+}
+
+/* Read More 링크 */
+.blog-read-more {
+  margin-top: auto; /* 카드 제목 길이가 달라도 Read More를 맨 아래로 일정하게 정렬 */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* 조건 3: 카드에 마우스 올리면 제목과 Read More가 primary 컬러로 변경 */
+.blog-card:hover .blog-title,
+.blog-card:hover .blog-read-more {
+  color: var(--color-primary);
+}
+
+/* 반응형 (태블릿 / 모바일) */
+@media (max-width: 992px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-img {
+    height: 220px;
+  }
+}
