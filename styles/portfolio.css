@@ -45,31 +45,39 @@
     color: white;
 
 }
-.portfolio .portfolio-tabs label[for="portfolio-all"]{
+
+.portfolio .portfolio-tabs label[for="portfolio-all"] {
     transition: background 0.2s, color 0.2s;
 }
-.portfolio .portfolio-tabs label[for="portfolio-all"]:hover{
+
+.portfolio .portfolio-tabs label[for="portfolio-all"]:hover {
     background: var(--color-primary);
     color: white;
 }
-.portfolio .portfolio-tabs label[for="portfolio-app"]{
+
+.portfolio .portfolio-tabs label[for="portfolio-app"] {
     transition: background 0.2s, color 0.2s;
 }
-.portfolio .portfolio-tabs label[for="portfolio-app"]:hover{
+
+.portfolio .portfolio-tabs label[for="portfolio-app"]:hover {
     background: var(--color-primary);
     color: white;
 }
-.portfolio .portfolio-tabs label[for="portfolio-card"]{
+
+.portfolio .portfolio-tabs label[for="portfolio-card"] {
     transition: background 0.2s, color 0.2s;
 }
-.portfolio .portfolio-tabs label[for="portfolio-card"]:hover{
+
+.portfolio .portfolio-tabs label[for="portfolio-card"]:hover {
     background: var(--color-primary);
     color: white;
 }
-.portfolio .portfolio-tabs label[for="portfolio-web"]{
-    transition: background 0.2s, color 0.2s;
+
+.portfolio .portfolio-tabs label[for="portfolio-web"] {
+    transition: background 0.3s, color 0.3s;
 }
-.portfolio .portfolio-tabs label[for="portfolio-web"]:hover{
+
+.portfolio .portfolio-tabs label[for="portfolio-web"]:hover {
     background: var(--color-primary);
     color: white;
 }
@@ -290,6 +298,7 @@
 .portfolio .portfolio-img-bar-icon a.portfolio-img-bar-icon1 {
     mask-image: url(../images/img-portfolio/portfolio-icon-zoom.png);
 }
+
 .portfolio .portfolio-img-bar .portfolio-img-bar-icon a:hover {
     background: var(--color-primary);
 }
@@ -299,33 +308,73 @@
     mask-size: 80%;
 }
 
-.portfolio .zoom-portfolio-img {
-    background: rgba(0, 0, 0, 0.92);
+.portfolio .zoom-portfolio-gallery {
     position: fixed;
     inset: 0;
     z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+    overflow: hidden;
+
+    display: none;
+}
+
+.portfolio .zoom-portfolio-gallery:has(.zoom-portfolio-img:target) {
+    display: block;
+}
+
+.portfolio .zoom-portfolio-img {
+    position: absolute;
+    inset: 0;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    opacity: 0;
-    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.3s, visibility 0.3s;
+
 }
 
 .portfolio .zoom-portfolio-img:target {
-    opacity: 1;
-    visibility: visible;
     pointer-events: auto;
+    z-index: 1;
 }
+
+
 
 .portfolio .zoom-portfolio-img .zoom-portfolio-img-div {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: fit-content;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100vw);
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        visibility 0s linear 0.35s;
+}
+
+.portfolio .zoom-portfolio-img:has(~ .zoom-portfolio-img:target) 
+.zoom-portfolio-img-div {
+    transform: translateX(-100vw);
+}
+.portfolio .zoom-portfolio-img:target .zoom-portfolio-img-div {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease,
+        visibility 0s;
+}
+.portfolio .zoom-portfolio-img:target ~ .zoom-portfolio-img
+.zoom-portfolio-img-div {
+    transform: translateX(100vw);
 }
 
 .portfolio .zoom-portfolio-img .zoom-portfolio-img-div img {
@@ -346,22 +395,45 @@
 }
 
 .portfolio .zoom-portfolio-img a {
-    background: black;
+
     color: white;
-    font-size: 2rem;
+    font-size: 3rem;
     padding: 5px 15px;
 
+    cursor: pointer;
+}
+/* 기본적으로 버튼 숨기기 */
+.portfolio .zoom-portfolio-img > a {
+    visibility: hidden;
+    pointer-events: none;
 }
 
-.portfolio .zoom-portfolio-img a.disabled {
+/* 현재 선택된 이미지의 버튼만 표시 */
+.portfolio .zoom-portfolio-img:target > a {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 비활성화된 화살표 */
+.portfolio .zoom-portfolio-img:target > a.disabled {
     opacity: 0.15;
     pointer-events: none;
 }
+
 
 .portfolio .zoom-portfolio-img .zoom-portfolio-close {
     position: absolute;
     top: 10px;
     right: 10px;
+    color: #ccc;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0.7;
+    transition: opacity 0.3s, background-color 0.3s;
+}
+
+.portfolio .zoom-portfolio-img .zoom-portfolio-close:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.9);
 }
 
 .portfolio .zoom-portfolio-img .zoom-portfolio-prev-arrow {
@@ -369,6 +441,7 @@
     top: 50%;
     transform: translateY(-50%);
     left: 20px;
+    font-size: 3rem;
 }
 
 .portfolio .zoom-portfolio-img .zoom-portfolio-next-arrow {
@@ -376,10 +449,10 @@
     top: 50%;
     transform: translateY(-50%);
     right: 20px;
+    font-size: 3rem;
 }
-.portfolio .zoom-portfolio-img .zoom-portfolio-next-arrow:target {
 
-}
+.portfolio .zoom-portfolio-img .zoom-portfolio-next-arrow:target {}
 
 /* 태블릿 - 2열 */
 @media (max-width: 991.98px) {
