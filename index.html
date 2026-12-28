@@ -27,28 +27,28 @@
         <div class="preview-bar">
             <div class="preview-left">
                 <a href="#" class="preview-logo">
-                    <img src="./images/bootstraplogo.png" alt="BootstrapMade">
+                    <img src="./images/header-icons/bootstraplogo.png" alt="BootstrapMade">
                 </a>
 
                 <ul class="preview-devices">
                     <li class="active">
                         <a href="#">
                             <svg>
-                                <use href="./images/icons.svg#preview"></use>
+                                <use href="./images/header-icons/icons.svg#preview"></use>
                             </svg>
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <svg>
-                                <use href="./images/icons.svg#tablet"></use>
+                                <use href="./images/header-icons/icons.svg#tablet"></use>
                             </svg>
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <svg>
-                                <use href="./images/icons.svg#smartphone"></use>
+                                <use href="./images/header-icons/icons.svg#smartphone"></use>
                             </svg>
                         </a>
                     </li>
@@ -58,13 +58,13 @@
             <div class="preview-center">
                 <a href="#">
                     <svg>
-                        <use href="./images/icons.svg#chevron-left"></use>
+                        <use href="./images/header-icons/icons.svg#chevron-left"></use>
                     </svg>
                 </a>
                 <a href="#">Arsha</a>
                 <a href="#">
                     <svg>
-                        <use href="./images/icons.svg#chevron-right"></use>
+                        <use href="./images/header-icons/icons.svg#chevron-right"></use>
                     </svg>
                 </a>
             </div>
@@ -72,12 +72,12 @@
             <div class="preview-right">
                 <a href="#">
                     <svg>
-                        <use href="./images/icons.svg#external-link"></use>
+                        <use href="./images/header-icons/icons.svg#external-link"></use>
                     </svg>
                 </a>
                 <a href="#" class="preview-download">
                     <svg>
-                        <use href="./images/icons.svg#download"></use>
+                        <use href="./images/header-icons/icons.svg#download"></use>
                     </svg>
                     <span>Download</span>
                 </a>
@@ -87,11 +87,11 @@
         <!-- Main Header -->
         <div class="main-header">
             <div class="container">
-                <a href="#home" class="header-logo">ARSHA</a>
+                <a href="./index.html" class="header-logo">ARSHA</a>
 
                 <nav>
                     <ul class="nav-menu">
-                        <li class="active"><a href="#home">Home</a></li>
+                        <li><a href="#home" class="home-link">Home</a></li>   
                         <li><a href="#about">About</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="#portfolio">Portfolio</a></li>
@@ -101,32 +101,28 @@
                         <li class="dropdown">
                             <a href="#">
                                 <span>Dropdown</span>
-                                <svg>
-                                    <use href="./images/icons.svg#chevron-down"></use>
-                                </svg>
+                                <span class="dropdown-icon" aria-hidden="true"></span>
                             </a>
 
                             <ul class="dropdown-menu">
-                                <li><a href="#">Dropdown 1</a></li>
+                                <li><a href="#home">Dropdown 1</a></li>
                                 <li class="deep-dropdown">
-                                    <a href="#">
+                                    <a href="#home">
                                         <span>Deep Dropdown</span>
-                                        <svg>
-                                            <use href="./images/icons.svg#chevron-down"></use>
-                                        </svg>
+                                        <span class="dropdown-icon" aria-hidden="true"></span>
                                     </a>
 
                                     <ul class="deep-dropdown-menu">
-                                        <li><a href="#">Deep Dropdown 1</a></li>
-                                        <li><a href="#">Deep Dropdown 2</a></li>
-                                        <li><a href="#">Deep Dropdown 3</a></li>
-                                        <li><a href="#">Deep Dropdown 4</a></li>
-                                        <li><a href="#">Deep Dropdown 5</a></li>
+                                        <li><a href="#home">Deep Dropdown 1</a></li>
+                                        <li><a href="#home">Deep Dropdown 2</a></li>
+                                        <li><a href="#home">Deep Dropdown 3</a></li>
+                                        <li><a href="#home">Deep Dropdown 4</a></li>
+                                        <li><a href="#home">Deep Dropdown 5</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="#">Dropdown 2</a></li>
-                                <li><a href="#">Dropdown 3</a></li>
-                                <li><a href="#">Dropdown 4</a></li>
+                                <li><a href="#home">Dropdown 2</a></li>
+                                <li><a href="#home">Dropdown 3</a></li>
+                                <li><a href="#home">Dropdown 4</a></li>
                             </ul>
                         </li>
                         <li><a href="#contact">Contact</a></li>
@@ -135,11 +131,63 @@
 
                 <a href="#about" class="btn_primary">Get Started</a>
 
-                <button type="button" class="header-hamburger">
+                <!-- Hamburger Button -->
+                <a href="#mobile-menu" class="header-hamburger" aria-label="메뉴 열기">
                     <span></span>
                     <span></span>
                     <span></span>
-                </button>
+                </a>
+
+                <!-- Mobile Navigation -->
+                <nav id="mobile-menu">
+                    <a href="#header" class="menu-close" aria-label="메뉴 닫기"></a>
+
+                    <ul class="mobile-list">
+                        <li><a href="#home" class="home-link">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#blog">Blog</a></li>
+
+                        <li>
+                            <details>
+                                <summary>
+                                    Dropdown
+                                    <span class="dropdown-icon" aria-hidden="true"></span>
+                                </summary>
+
+                                <ul>
+                                    <li><a href="#">Dropdown 1</a></li>
+
+                                    <li>
+                                        <details>
+                                            <summary>
+                                                Deep Dropdown
+                                                <span class="dropdown-icon" aria-hidden="true"></span>
+                                            </summary>
+
+                                            <ul>
+                                                <li><a href="#">Deep Dropdown 1</a></li>
+                                                <li><a href="#">Deep Dropdown 2</a></li>
+                                                <li><a href="#">Deep Dropdown 3</a></li>
+                                                <li><a href="#">Deep Dropdown 4</a></li>
+                                                <li><a href="#">Deep Dropdown 5</a></li>
+                                            </ul>
+                                        </details>
+                                    </li>
+
+                                    <li><a href="#">Dropdown 2</a></li>
+                                    <li><a href="#">Dropdown 3</a></li>
+                                    <li><a href="#">Dropdown 4</a></li>
+                                </ul>
+                            </details>
+                        </li>
+
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </header>
