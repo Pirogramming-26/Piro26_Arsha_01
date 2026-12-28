@@ -335,51 +335,70 @@
 
 /* why us */
 #why-us {
+    padding: 30px 0;
     background-color: var(--color-background);
 }
 
 .why-us-container {
     display: flex;
-    align-items: center;
-    gap: 40px;
+    align-items: stretch;
+    max-width: none;
+    padding: 0;
 }
 
 .why-us-content {
-    flex: 1.4;
+    flex: 0 0 58.3333%;
     min-width: 0;
+    padding: 0 12px;
+}
+
+@media (min-width: 1200px) {
+    .why-us-content {
+        padding: 0 60px;
+    }
 }
 
 .why-us-content h2 {
     font-size: 34px;
     font-weight: 400;
     color: var(--color-heading);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .why-us-description {
     color: var(--color-text);
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 
 .why-us-image {
     flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .why-us-image img {
-    width: 100%;
+    max-height: 70%;
 }
 
 .why-us-accordion details {
     background-color: var(--color-white);
     box-shadow: var(--shadow-why-us);
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     padding: 20px;
 }
 
+.why-us-accordion details:last-child {
+    margin-bottom: 0;
+}
+
 .why-us-accordion summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
+    display: block;
+    padding-right: 30px;
+    line-height: 24px;
     list-style: none;
     cursor: pointer;
     font-family: 'Jost', sans-serif;
@@ -393,30 +412,43 @@
     display: none;
 }
 
-.why-us-accordion summary span {
+/* 질문 번호 */
+.why-us-accordion summary span:first-child {
     color: var(--color-primary);
     font-weight: 600;
 }
 
-.why-us-accordion summary::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg);
-    margin-left: auto;
-    flex-shrink: 0;
-    transition: transform 0.3s;
+/* 질문 텍스트 */
+.why-us-question {
+    color: var(--color-heading);
+    transition: color 0.3s;
 }
 
-.why-us-accordion details[open] summary::after {
-    transform: rotate(-135deg);
+/* 드롭다운 화살표 */
+.why-us-arrow {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 10px;
+    height: 10px;
+    color: var(--color-heading);
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.3s, color 0.3s;
 }
 
-.why-us-accordion summary:hover,
-.why-us-accordion details[open] summary {
+/* 개별 호버 및 활성화 */
+.why-us-question:hover,
+.why-us-arrow:hover,
+.why-us-accordion details[open] .why-us-question,
+.why-us-accordion details[open] .why-us-arrow {
     color: var(--color-primary);
+}
+
+/* 펼침 시 화살표 회전 */
+.why-us-accordion details[open] .why-us-arrow {
+    transform: rotate(45deg);
 }
 
 .why-us-accordion details p {
@@ -427,6 +459,24 @@
 @media (max-width: 991px) {
     .why-us-container {
         flex-direction: column-reverse;
+        gap: 24px;
+    }
+
+    .why-us-content,
+    .why-us-image {
+        flex: none;
+    }
+
+    .why-us-image img {
+        width: 70%;
+        max-height: none;
+    }
+
+    .why-us-image {
+        aspect-ratio: 4 / 3;
+        width: calc(100% - 24px);
+        padding: 0;
+        margin: 0 auto;
     }
 }
 
@@ -439,6 +489,22 @@
     to {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+        .why-us-accordion details::details-content {
+            interpolate-size: allow-keywords;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease-in-out,
+                        content-visibility 0.3s allow-discrete;
+        }
+
+        .why-us-accordion details[open]::details-content {
+            height: auto;
+        }
     }
 }
 
