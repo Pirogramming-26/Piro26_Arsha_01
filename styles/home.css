@@ -721,22 +721,19 @@
 }
 
 .process-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 27px;
     font-size: 14px;
-    position: relative;
-    padding-left: 28px;
-    margin-bottom: 0;
-    min-height: 24px;
-    color: var(--color-text);
+    color: rgba(68, 68, 68, 0.85);
 }
 
 .process-list li::before {
     content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     background-color: var(--color-primary);
     mask: url('../images/img-home/check-circle.svg') no-repeat center / contain;
 }
@@ -750,15 +747,54 @@
     transform: scale(1.15);
 }
 
-@media (max-width: 991px) {
-    .process-grid {
-        grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1199.98px) {
+    .process-image {
+        height: 240px;
+    }
+
+    .process-content {
+        padding: 35px 25px 25px;
+    }
+
+    .process-content h3 {
+        font-size: 22px;
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991.98px) {
     .process-grid {
         grid-template-columns: 1fr;
+        row-gap: 48px;
+    }
+
+    .process-card {
+        padding-bottom: 30px;
+    }
+
+    .process-image {
+        height: 220px;
+    }
+
+    .process-content {
+        padding: 30px 20px 20px;
+    }
+
+    .process-number {
+        top: -25px;
+        left: 25px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .process-content h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .process-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
     }
 }
 
