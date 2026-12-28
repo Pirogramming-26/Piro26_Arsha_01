@@ -45,6 +45,34 @@
     color: white;
 
 }
+.portfolio .portfolio-tabs label[for="portfolio-all"]{
+    transition: background 0.2s, color 0.2s;
+}
+.portfolio .portfolio-tabs label[for="portfolio-all"]:hover{
+    background: var(--color-primary);
+    color: white;
+}
+.portfolio .portfolio-tabs label[for="portfolio-app"]{
+    transition: background 0.2s, color 0.2s;
+}
+.portfolio .portfolio-tabs label[for="portfolio-app"]:hover{
+    background: var(--color-primary);
+    color: white;
+}
+.portfolio .portfolio-tabs label[for="portfolio-card"]{
+    transition: background 0.2s, color 0.2s;
+}
+.portfolio .portfolio-tabs label[for="portfolio-card"]:hover{
+    background: var(--color-primary);
+    color: white;
+}
+.portfolio .portfolio-tabs label[for="portfolio-web"]{
+    transition: background 0.2s, color 0.2s;
+}
+.portfolio .portfolio-tabs label[for="portfolio-web"]:hover{
+    background: var(--color-primary);
+    color: white;
+}
 
 .portfolio #portfolio-app:checked~.portfolio-imglayout .portfolio-img:not(.portfolio-app),
 
@@ -272,7 +300,6 @@
 }
 
 .portfolio .zoom-portfolio-img {
-    position: relative;
     background: rgba(0, 0, 0, 0.92);
     position: fixed;
     inset: 0;
@@ -326,6 +353,11 @@
 
 }
 
+.portfolio .zoom-portfolio-img a.disabled {
+    opacity: 0.15;
+    pointer-events: none;
+}
+
 .portfolio .zoom-portfolio-img .zoom-portfolio-close {
     position: absolute;
     top: 10px;
@@ -344,6 +376,9 @@
     top: 50%;
     transform: translateY(-50%);
     right: 20px;
+}
+.portfolio .zoom-portfolio-img .zoom-portfolio-next-arrow:target {
+
 }
 
 /* 태블릿 - 2열 */
