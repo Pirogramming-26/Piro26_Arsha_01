@@ -134,10 +134,12 @@ html {
     align-items: center;
 }
 
-#header .main-header svg {
-    width: 20px;
-    height: 20px;
-    margin-inline: -4px;
+#header .dropdown-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("../images/header-icons/chevron-down.svg") center / contain no-repeat;
 }
 
 #header .header-logo {
