@@ -210,6 +210,8 @@
     }
 }
 
+
+
 /* About Us */
 #about {
     background-color: var(--color-white);
@@ -437,7 +439,6 @@
     animation-range: entry 40% entry 75%;
 }
 
-
 /* skills */
 #skills {
     background-color: var(--color-white);
@@ -529,3 +530,324 @@
         transform: scaleX(1);
     }
 }
+
+
+/* Services 여기부터*/
+
+#services {
+    background-color: var(--color-background);
+    view-timeline-name: --services-view;
+    view-timeline-axis: block;
+
+}
+
+#services .section_title {
+    animation: serviceFadeUp auto ease-out both;
+    animation-timeline: --services-view;
+    animation-range: entry 0% entry 20%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-services);
+    padding: 50px 30px;
+    transition: translate 0.3s;
+    animation: serviceFadeUp auto ease-out both;
+    animation-timeline: --services-view;
+
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.service-card img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 15px;
+    transition: color 0.3s;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+.service-card:hover {
+    translate: 0 -10px;
+}
+
+.service-card:hover h3 {
+    color: var(--color-primary);
+}
+
+.service-card:nth-child(1) {
+    animation-range: entry 15% entry 35%;
+}
+
+.service-card:nth-child(2) {
+    animation-range: entry 25% entry 45%;
+}
+
+.service-card:nth-child(3) {
+    animation-range: entry 35% entry 55%;
+}
+
+.service-card:nth-child(4) {
+    animation-range: entry 45% entry 65%;
+}
+
+@media (max-width: 991px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes serviceFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Work Process */
+#work-process {
+    background-color: var(--color-white);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.process-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-work-process);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: translate 0.3s, box-shadow 0.3s;
+}
+
+.process-image {
+    overflow: hidden;
+}
+
+.process-image img {
+    display: block;
+    width: 100%;
+    transition: transform 0.3s;
+}
+
+.process-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 40px 30px 30px;
+}
+
+.process-number {
+    position: absolute;
+    top: -25px;
+    left: 30px;
+    width: 55px;
+    height:55px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.process-content h3 {
+    color: var(--color-heading);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.process-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin-bottom: 20px;
+}
+
+.process-list {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.process-list li {
+    font-size: 14px;
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 0;
+    min-height: 24px;
+    color: var(--color-text);
+}
+
+.process-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: url('../images/img-home/check1.png') no-repeat center;
+    background-size: contain;
+}
+
+.process-card:hover {
+    translate: 0 -10px;
+    box-shadow: 0 10px 25px rgba(71, 178, 228, 0.25);
+}
+
+.process-card:hover img {
+    transform: scale(1.15);
+}
+
+@media (max-width: 991px) {
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+#work-process {
+    view-timeline-name: --process-view;
+    view-timeline-axis: block;
+}
+
+#work-process .section_title {
+    animation: serviceFadeUp auto ease-out both;
+    animation-timeline: --process-view;
+    animation-range: entry 0% entry 20%;
+}
+
+.process-card {
+    animation: serviceFadeUp auto ease-out both;
+    animation-timeline: --process-view;
+}
+
+.process-card:nth-child(1) {
+    animation-range: entry 15% entry 35%;
+}
+
+.process-card:nth-child(2) {
+    animation-range: entry 30% entry 50%;
+}
+
+.process-card:nth-child(3) {
+    animation-range: entry 45% entry 65%;
+}
+
+/* Call To Action */
+#call-to-action {
+    background-image:
+        linear-gradient(
+            rgba(55, 81, 126, 0.75),
+            rgba(55, 81, 126, 0.75)
+        ),
+        url('../images/img-home/city.webp');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 120px 0;
+    color: var(--color-white);
+
+    view-timeline-name: --cta-view;
+    view-timeline-axis: block;
+}
+
+.cta-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    animation: ctaZoomIn auto ease-out both;
+    animation-timeline: --cta-view;
+    animation-range: entry 0% entry 60%;
+}
+
+.cta-content {
+    flex: 1;
+}
+
+.cta-content h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.cta-content p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.cta-button .btn_outline {
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
+    padding: 12px 40px;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.cta-button .btn_outline:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+@keyframes ctaZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
