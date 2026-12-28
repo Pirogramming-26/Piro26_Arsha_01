@@ -383,31 +383,43 @@
     display: none;
 }
 
-.why-us-accordion summary span {
+/* 질문 번호 */
+.why-us-accordion summary span:first-child {
     color: var(--color-primary);
     font-weight: 600;
 }
 
-.why-us-accordion summary::after {
-    content: "";
+/* 질문 텍스트 */
+.why-us-question {
+    color: var(--color-heading);
+    transition: color 0.3s;
+}
+
+/* 드롭다운 화살표 */
+.why-us-arrow {
     position: absolute;
     top: 3px;
     right: 3px;
     width: 10px;
     height: 10px;
+    color: var(--color-heading);
     border-right: 1px solid currentColor;
     border-bottom: 1px solid currentColor;
     transform: rotate(-45deg);
-    transition: transform 0.3s;
+    transition: transform 0.3s, color 0.3s;
 }
 
-.why-us-accordion details[open] summary::after {
-    transform: rotate(45deg);
-}
-
-.why-us-accordion summary:hover,
-.why-us-accordion details[open] summary {
+/* 개별 호버 및 활성화 */
+.why-us-question:hover,
+.why-us-arrow:hover,
+.why-us-accordion details[open] .why-us-question,
+.why-us-accordion details[open] .why-us-arrow {
     color: var(--color-primary);
+}
+
+/* 펼침 시 화살표 회전 */
+.why-us-accordion details[open] .why-us-arrow {
+    transform: rotate(45deg);
 }
 
 .why-us-accordion details p {
