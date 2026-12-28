@@ -474,3 +474,24 @@ html {
         margin-right: 0;
     }
 }
+
+/* 메뉴 오버레이 */
+#header #mobile-menu {
+    display: block;
+    position: fixed;
+    inset: var(--header-preview-height) 0 0;
+    background-color: rgba(33, 37, 41, 0.8);
+    color: var(--color-text);
+    font-size: 17px;
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.1s ease;
+}
+
+/* 메뉴 활성화 */
+#header #mobile-menu:target {
+    opacity: 1;
+    visibility: visible;
+}
