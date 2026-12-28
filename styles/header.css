@@ -271,14 +271,15 @@ html {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 5px;
+    gap: 5.25px;
     width: 28px;
     height: 36px;
+    transform: translateY(-1px);
 }
 
 #header .header-hamburger span {
-    width: 20px;
-    height: 2px;
+    width: 19.25px;
+    height: 1.75px;
     background-color: var(--color-white);
     border-radius: 2px;
 }
