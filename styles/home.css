@@ -51,7 +51,7 @@
 
 .home-image {
     flex: 1;
-    animation: placeIn 0.9s ease-out;
+    animation: placeIn 0.9s ease-out 0.3s both;
 }
 
 .home-image img {
@@ -139,6 +139,7 @@
 
 .clients-container {
     overflow: hidden;
+    animation: clientTrack 0.6s ease-out 0.3s both;
 }
 
 .clients-track {
@@ -195,6 +196,18 @@
 .clients-track img:hover {
     transform: scale(1.15);
 }
+@keyframes clientTrack{
+    from{
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to{
+        opacity: 1;
+        transform : scale(1);
+    }
+
+}
+
 
 @keyframes clientSlide {
     0%, 11.5% {
