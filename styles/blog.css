@@ -87,11 +87,21 @@
 }
 
 /* 답변 영역 */
+/* 닫혀 있을 때 */
 .faq-answer {
-  padding: 0 24px 20px 58px;
+  padding: 0 24px 0 58px;
   color: var(--color-text);
-  font-size: 15px;
-  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 1.5s ease, opacity 1.5s ease, padding 1.5s ease;
+}
+
+/* 열렸을 때 */
+.faq-item[open] .faq-answer {
+  padding: 0 24px 20px 58px;
+  max-height: 500px;
+  opacity: 1;
 }
 
 .faq-answer p {
