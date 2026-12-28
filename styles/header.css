@@ -394,31 +394,44 @@ html {
         content: "";
         position: absolute;
         right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
         width: 30px;
         height: 30px;
         border-radius: 50%;
         background-color: rgba(71, 178, 228, 0.1);
         transition: background-color var(--header-transition);
+        pointer-events: none;
     }
 
     #mobile-menu .dropdown-icon {
         position: relative;
-        margin-right: 9px;
-        transition: transform var(--header-transition);
+        width: 30px;
+        height: 30px;
+        margin-right: 0;
+        mask-size: 12px;
+        transition: transform var(--header-transition),
+                    color var(--header-transition);
     }
 
-    #mobile-menu li a:hover,
-    #mobile-menu summary:hover,
-    #mobile-menu details[open] > summary {
+    /* 1. summary 호버 */
+    #mobile-menu summary:hover .dropdown-icon {
         color: var(--color-primary);
     }
 
+    /* 2. 아이콘 호버 및 3. 펼침 상태 */
+    #mobile-menu summary:has(.dropdown-icon:hover)::before,
     #mobile-menu details[open] > summary::before {
         background-color: var(--color-primary);
     }
 
+    #mobile-menu summary .dropdown-icon:hover,
     #mobile-menu details[open] > summary .dropdown-icon {
         color: var(--color-white);
+    }
+
+    /* 펼침 시 아이콘 회전 */
+    #mobile-menu details[open] > summary .dropdown-icon {
         transform: rotate(180deg);
     }
 }
