@@ -209,6 +209,28 @@
 
 .testimonials-track {
     display: flex;
+    animation: testimonials-slide 28s infinite;
+}
+
+@keyframes testimonials-slide {
+    0%, 17.86% {
+        transform: translateX(0);
+    }
+    20%, 37.86% {
+        transform: translateX(-100%);
+    }
+    40%, 57.86% {
+        transform: translateX(-200%);
+    }
+    60%, 77.86% {
+        transform: translateX(-300%);
+    }
+    80%, 97.86% {
+        transform: translateX(-400%);
+    }
+    100% {
+        transform: translateX(-500%);
+    }
 }
 
 .testimonial-card {
