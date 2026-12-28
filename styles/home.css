@@ -282,28 +282,26 @@
     }
 }
 
-#about {
-    view-timeline-name: --about-view;
-    view-timeline-axis: block;
-}
+@supports (animation-trigger: --about-enter play-once) {
+    #about .section_title,
+    #about .about-left,
+    #about .about-right {
+        timeline-trigger: --about-enter view() entry 20% exit 100%;
+        trigger-scope: --about-enter;
 
-#about .section_title,
-.about-left,
-.about-right {
-    animation: aboutFadeUp auto ease-out both;
-    animation-timeline: --about-view;
-}
+        animation: aboutFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --about-enter play-once;
+    }
 
-#about .section_title {
-    animation-range: entry 0% entry 30%;
-}
+    #about .about-left {
+        animation-delay: 0.15s;
+    }
 
-.about-left {
-    animation-range: entry 15% entry 50%;
-}
-
-.about-right {
-    animation-range: entry 30% entry 70%;
+    #about .about-right {
+        animation-delay: 0.3s;
+    }
 }
 
 /* why us */
@@ -415,28 +413,28 @@
     }
 }
 
-#why-us {
-    view-timeline-name: --why-us-view;
-    view-timeline-axis: block;
-}
+@supports (animation-trigger: --why-us-enter play-once) {
+    .why-us-content h2,
+    .why-us-description,
+    .why-us-image,
+    .why-us-accordion {
+        timeline-trigger: --why-us-enter view() entry 20% exit 100%;
+        trigger-scope: --why-us-enter;
 
-.why-us-content h2,
-.why-us-description {
-    animation: aboutFadeUp auto ease-out both;
-    animation-timeline: --why-us-view;
-    animation-range: entry 0% entry 30%;
-}
+        animation: aboutFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --why-us-enter play-once;
+    }
 
-.why-us-image {
-    animation: whyUsZoomIn auto ease-out both;
-    animation-timeline: --why-us-view;
-    animation-range: entry 20% entry 55%;
-}
+    .why-us-image {
+        animation-name: whyUsZoomIn;
+        animation-delay: 0.15s;
+    }
 
-.why-us-accordion {
-    animation: aboutFadeUp auto ease-out both;
-    animation-timeline: --why-us-view;
-    animation-range: entry 40% entry 75%;
+    .why-us-accordion {
+        animation-delay: 0.3s;
+    }
 }
 
 /* skills */
@@ -502,23 +500,25 @@
     }
 }
 
-.skills-image,
-.skills-content {
-    animation: aboutFadeUp auto ease-out both;
-    animation-timeline: --skills-view;
-    animation-range: entry 0% entry 30%;
-}
+@supports (animation-trigger: --skills-enter play-once) {
+    .skills-image,
+    .skills-content,
+    .skill-fill {
+        timeline-trigger: --skills-enter view() entry 20% exit 100%;
+        trigger-scope: --skills-enter;
 
-.skill-fill {
-    transform-origin: left;
-    animation: skillFill auto ease-out both;
-    animation-timeline: --skills-view;
-    animation-range: entry 65% entry 100%;
-}
+        animation: aboutFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --skills-enter play-once;
+    }
 
-#skills {
-    view-timeline-name: --skills-view;
-    view-timeline-axis: block;
+    .skill-fill {
+        transform-origin: left;
+        animation-name: skillFill;
+        animation-duration: 1s;
+        animation-delay: 0.4s;
+    }
 }
 
 @keyframes skillFill {
@@ -536,15 +536,6 @@
 
 #services {
     background-color: var(--color-background);
-    view-timeline-name: --services-view;
-    view-timeline-axis: block;
-
-}
-
-#services .section_title {
-    animation: serviceFadeUp auto ease-out both;
-    animation-timeline: --services-view;
-    animation-range: entry 0% entry 20%;
 }
 
 .services-grid {
@@ -558,8 +549,6 @@
     box-shadow: var(--shadow-services);
     padding: 50px 30px;
     transition: translate 0.3s;
-    animation: serviceFadeUp auto ease-out both;
-    animation-timeline: --services-view;
 
     display: block;
     cursor: pointer;
@@ -595,20 +584,33 @@
     color: var(--color-primary);
 }
 
-.service-card:nth-child(1) {
-    animation-range: entry 15% entry 35%;
-}
+@supports (animation-trigger: --services-enter play-once) {
+    #services .section_title,
+    .service-card {
+        timeline-trigger: --services-enter view() entry 20% exit 100%;
+        trigger-scope: --services-enter;
 
-.service-card:nth-child(2) {
-    animation-range: entry 25% entry 45%;
-}
+        animation: serviceFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --services-enter play-once;
+    }
 
-.service-card:nth-child(3) {
-    animation-range: entry 35% entry 55%;
-}
+    .service-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
 
-.service-card:nth-child(4) {
-    animation-range: entry 45% entry 65%;
+    .service-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .service-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .service-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
 }
 
 @media (max-width: 991px) {
@@ -753,32 +755,29 @@
     }
 }
 
-#work-process {
-    view-timeline-name: --process-view;
-    view-timeline-axis: block;
-}
+@supports (animation-trigger: --process-enter play-once) {
+    #work-process .section_title,
+    .process-card {
+        timeline-trigger: --process-enter view() entry 20% exit 100%;
+        trigger-scope: --process-enter;
 
-#work-process .section_title {
-    animation: serviceFadeUp auto ease-out both;
-    animation-timeline: --process-view;
-    animation-range: entry 0% entry 20%;
-}
+        animation: serviceFadeUp 0.8s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --process-enter play-once;
+    }
 
-.process-card {
-    animation: serviceFadeUp auto ease-out both;
-    animation-timeline: --process-view;
-}
+    .process-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
 
-.process-card:nth-child(1) {
-    animation-range: entry 15% entry 35%;
-}
+    .process-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
 
-.process-card:nth-child(2) {
-    animation-range: entry 30% entry 50%;
-}
-
-.process-card:nth-child(3) {
-    animation-range: entry 45% entry 65%;
+    .process-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
 }
 
 /* Call To Action */
@@ -795,9 +794,6 @@
     background-attachment: fixed;
     padding: 120px 0;
     color: var(--color-white);
-
-    view-timeline-name: --cta-view;
-    view-timeline-axis: block;
 }
 
 .cta-container {
@@ -805,10 +801,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-
-    animation: ctaZoomIn auto ease-out both;
-    animation-timeline: --cta-view;
-    animation-range: entry 0% entry 60%;
 }
 
 .cta-content {
@@ -839,10 +831,22 @@
     border-color: var(--color-primary);
 }
 
+@supports (animation-trigger: --cta-enter play-once) {
+    .cta-container {
+        timeline-trigger: --cta-enter view() entry 20% exit 100%;
+        trigger-scope: --cta-enter;
+
+        animation: ctaZoomIn 0.5s ease-out both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --cta-enter play-once;
+    }
+}
+
 @keyframes ctaZoomIn {
     from {
         opacity: 0;
-        transform: scale(0.85);
+        transform: scale(0.5);
     }
 
     to {
