@@ -300,8 +300,8 @@ html {
         display: none;
     }
 
-    /* 메뉴 오버레이 */
-    #header #mobile-menu:target {
+        /* 메뉴 오버레이 */
+    #header #mobile-menu {
         display: block;
         position: fixed;
         inset: var(--header-preview-height) 0 0;
@@ -309,6 +309,15 @@ html {
         color: var(--color-text);
         font-size: 17px;
         z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.1s ease, visibility 0.1s ease;
+    }
+
+    /* 메뉴 활성화 */
+    #header #mobile-menu:target {
+        opacity: 1;
+        visibility: visible;
     }
 
     /* 닫기 버튼 */
@@ -475,23 +484,3 @@ html {
     }
 }
 
-/* 메뉴 오버레이 */
-#header #mobile-menu {
-    display: block;
-    position: fixed;
-    inset: var(--header-preview-height) 0 0;
-    background-color: rgba(33, 37, 41, 0.8);
-    color: var(--color-text);
-    font-size: 17px;
-    z-index: 100;
-
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.1s ease;
-}
-
-/* 메뉴 활성화 */
-#header #mobile-menu:target {
-    opacity: 1;
-    visibility: visible;
-}
