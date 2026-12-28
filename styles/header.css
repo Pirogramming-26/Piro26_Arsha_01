@@ -283,6 +283,134 @@ html {
     border-radius: 2px;
 }
 
+/* Mobile Navigation */
+#mobile-menu {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    /* 배경 스크롤 방지 */
+    html:has(#mobile-menu:target) {
+        overflow: hidden;
+    }
+
+    /* 기존 헤더 요소 숨김 */
+    #header .container:has(#mobile-menu:target) > a {
+        visibility: hidden;
+    }
+
+    /* 메뉴 오버레이 */
+    #header #mobile-menu:target {
+        display: block;
+        position: fixed;
+        inset: var(--header-preview-height) 0 0;
+        background-color: rgba(33, 37, 41, 0.8);
+        color: var(--color-heading);
+        font-size: 17px;
+        z-index: 100;
+    }
+
+    /* 닫기 버튼 */
+    #mobile-menu .menu-close {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+    }
+
+    #mobile-menu .menu-close::before,
+    #mobile-menu .menu-close::after {
+        content: "";
+        position: absolute;
+        top: 21px;
+        left: 10px;
+        width: 24px;
+        height: 2px;
+        background-color: var(--color-white);
+        border-radius: 2px;
+        transform: rotate(45deg);
+    }
+
+    #mobile-menu .menu-close::after {
+        transform: rotate(-45deg);
+    }
+
+    /* 메뉴 박스 */
+    #mobile-menu .mobile-list {
+        position: absolute;
+        inset: 60px 20px 20px;
+        padding: 10px 0;
+        background-color: var(--color-white);
+        border-radius: 6px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* 메뉴 항목 */
+    #mobile-menu li a,
+    #mobile-menu summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    #mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* 하위 메뉴 */
+    #mobile-menu details ul {
+        margin: 0 10px 10px;
+        padding: 10px 0;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 6px;
+        background-color: rgba(0, 0, 0, 0.025);
+    }
+
+    /* 드롭다운 아이콘 배경 */
+    #mobile-menu summary {
+        position: relative;
+        min-height: 50px;
+    }
+
+    #mobile-menu summary::before {
+        content: "";
+        position: absolute;
+        right: 20px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: rgba(71, 178, 228, 0.1);
+        transition: background-color var(--header-transition);
+    }
+
+    #mobile-menu .dropdown-icon {
+        position: relative;
+        margin-right: 9px;
+        transition: transform var(--header-transition);
+    }
+
+    #mobile-menu .active a,
+    #mobile-menu li a:hover,
+    #mobile-menu summary:hover,
+    #mobile-menu details[open] > summary {
+        color: var(--color-primary);
+    }
+
+    #mobile-menu details[open] > summary::before {
+        background-color: var(--color-primary);
+    }
+
+    #mobile-menu details[open] > summary .dropdown-icon {
+        color: var(--color-white);
+        transform: rotate(180deg);
+    }
+}
+
 /* Responsive */
 @media (max-width: 1199px) {
     :root {
