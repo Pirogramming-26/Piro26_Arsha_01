@@ -280,39 +280,50 @@
 }
 
 .newsletter-image img {
-  height: auto;
-  display: block;
-  max-width: 300px
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
 }
 
 /* 반응형 (태블릿 / 모바일) */
 @media (max-width: 768px) {
-  .newsletter-box {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-    padding: 0 0 0 20px;
-    margin: 0 auto;
-  }
+    .newsletter-box {
+        flex-direction: column;
+        text-align: center;
+        gap: 70px;
+        padding: 0 48px;
+        margin: 0 auto;
+    }
 
-  .newsletter-content {
-    width: 100%;
-    max-width: 100%;
-    padding-bottom: 10px;
-  }
+    .newsletter-content {
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 0;
+    }
 
-  .newsletter-content h2 {
-    font-size: 30px;
-  }
+    .newsletter-content h2 {
+        font-size: 40px;
+    }
 
-  .newsletter-form {
-    width: 100%;
-    margin: 0 auto;
-  }
+    .newsletter-content p {
+        font-size: 17px;
+        line-height: 1.5;
+    }
 
-  .newsletter-image {
-    justify-content: center;
-  }
+    .newsletter-form {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .newsletter-input {
+        min-width: 0;
+    }
+
+    .newsletter-image {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 @keyframes newsletterPlaceIn {
@@ -360,4 +371,177 @@
     animation: newsletterFadeUp 0.6s ease-out 0.7s both;
     animation-trigger: --newsletter-enter play-once;
   }
+}
+
+/* ===================================
+   Recent Blog Posts Section
+   =================================== */
+/* Recent Blog Posts */
+.recent-blog {
+    background-color: #f5f6f8;
+}
+
+/* 카드 레이아웃 */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 24px;
+}
+
+.blog-card {
+    position: relative;
+    height: 100%;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-blog);
+}
+
+/* 이미지 */
+.blog-img-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s;
+}
+
+/* 날짜 */
+.blog-date {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 6px 12px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* 카드 본문 */
+.blog-content {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.blog-title {
+    margin-bottom: 15px;
+    font-family: 'Jost', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-heading);
+    transition: color 0.3s;
+}
+
+/* 작성자 및 카테고리 */
+.blog-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.blog-author,
+.blog-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(68, 68, 68, 0.5);
+}
+
+.blog-meta .divider {
+    padding: 0 16px;
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+/* 작성자 및 카테고리 아이콘 */
+.blog-author::before,
+.blog-category::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+}
+
+.blog-author::before {
+    mask: url('../images/blog-icons/person.svg')
+          no-repeat center / contain;
+}
+
+.blog-category::before {
+    mask: url('../images/blog-icons/folder2.svg')
+          no-repeat center / contain;
+}
+
+/* 구분선 */
+.blog-content hr {
+    width: 100%;
+    height: 1px;
+    margin: 20px 0;
+    border: none;
+    background-color: rgba(68, 68, 68, 0.2);
+}
+
+/* Read More */
+.blog-read-more {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(68, 68, 68, 0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.blog-read-more::before {
+    content: "";
+    order: 1;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: url('../images/blog-icons/arrow-right.svg')
+          no-repeat center / contain;
+}
+
+/* 카드 전체 클릭 영역 */
+.blog-read-more::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Hover */
+.blog-card:hover .blog-img {
+    transform: scale(1.1);
+}
+
+.blog-card:hover .blog-title,
+.blog-card:hover .blog-read-more {
+    color: var(--color-primary);
+}
+
+/* 반응형 */
+@media (max-width: 1199.98px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
 }
