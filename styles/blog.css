@@ -1,5 +1,6 @@
 /* ==============================
-  /*FAQ Section START!*/
+  FAQ Section START!
+============================== */
 .faq {
   background-color: var(--color-background);
 }
@@ -74,6 +75,9 @@
   transform: rotate(45deg);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
+.faq-text:hover {
+  color: var(--color-primary);
+}
 .faq-arrow:hover {
   border-color: var(--color-primary);
 }
@@ -100,36 +104,36 @@
   margin: 0;
 }
 /* ==============================
-   FAQ 반응형 (태블릿 / 모바일)
+   FAQ 반응형*/
 @media (max-width: 768px) {
-  .faq_list {
+  .faq-list {
     gap: 12px;
   }
 
-  .faq_question {
+  .faq-question {
     padding: 16px 18px;
     font-size: 15px;
     gap: 10px;
   }
 
-  .faq_answer {
+  .faq-answer {
     padding: 0 18px 16px 50px;
     font-size: 14px;
   }
 }
 @media (max-width: 480px) {
-  .faq_question {
+  .faq-question {
     padding: 14px 14px;
     font-size: 14px;
   }
 
-  .faq_icon {
+  .faq-icon {
     width: 20px;
     height: 20px;
     font-size: 12px;
   }
 
-  .faq_answer {
+  .faq-answer {
     padding: 0 14px 14px 44px;
   }
 }
