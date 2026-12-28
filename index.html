@@ -27,28 +27,28 @@
         <div class="preview-bar">
             <div class="preview-left">
                 <a href="#" class="preview-logo">
-                    <img src="./images/bootstraplogo.png" alt="BootstrapMade">
+                    <img src="./images/header-icons/bootstraplogo.png" alt="BootstrapMade">
                 </a>
 
                 <ul class="preview-devices">
                     <li class="active">
                         <a href="#">
                             <svg>
-                                <use href="./images/icons.svg#preview"></use>
+                                <use href="./images/header-icons/icons.svg#preview"></use>
                             </svg>
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <svg>
-                                <use href="./images/icons.svg#tablet"></use>
+                                <use href="./images/header-icons/icons.svg#tablet"></use>
                             </svg>
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <svg>
-                                <use href="./images/icons.svg#smartphone"></use>
+                                <use href="./images/header-icons/icons.svg#smartphone"></use>
                             </svg>
                         </a>
                     </li>
@@ -58,13 +58,13 @@
             <div class="preview-center">
                 <a href="#">
                     <svg>
-                        <use href="./images/icons.svg#chevron-left"></use>
+                        <use href="./images/header-icons/icons.svg#chevron-left"></use>
                     </svg>
                 </a>
                 <a href="#">Arsha</a>
                 <a href="#">
                     <svg>
-                        <use href="./images/icons.svg#chevron-right"></use>
+                        <use href="./images/header-icons/icons.svg#chevron-right"></use>
                     </svg>
                 </a>
             </div>
@@ -72,12 +72,12 @@
             <div class="preview-right">
                 <a href="#">
                     <svg>
-                        <use href="./images/icons.svg#external-link"></use>
+                        <use href="./images/header-icons/icons.svg#external-link"></use>
                     </svg>
                 </a>
                 <a href="#" class="preview-download">
                     <svg>
-                        <use href="./images/icons.svg#download"></use>
+                        <use href="./images/header-icons/icons.svg#download"></use>
                     </svg>
                     <span>Download</span>
                 </a>
@@ -87,11 +87,11 @@
         <!-- Main Header -->
         <div class="main-header">
             <div class="container">
-                <a href="#home" class="header-logo">ARSHA</a>
+                <a href="./index.html" class="header-logo">ARSHA</a>
 
                 <nav>
                     <ul class="nav-menu">
-                        <li class="active"><a href="#home">Home</a></li>
+                        <li><a href="#home" class="home-link">Home</a></li>   
                         <li><a href="#about">About</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="#portfolio">Portfolio</a></li>
@@ -101,32 +101,28 @@
                         <li class="dropdown">
                             <a href="#">
                                 <span>Dropdown</span>
-                                <svg>
-                                    <use href="./images/icons.svg#chevron-down"></use>
-                                </svg>
+                                <span class="dropdown-icon" aria-hidden="true"></span>
                             </a>
 
                             <ul class="dropdown-menu">
-                                <li><a href="#">Dropdown 1</a></li>
+                                <li><a href="#home">Dropdown 1</a></li>
                                 <li class="deep-dropdown">
-                                    <a href="#">
+                                    <a href="#home">
                                         <span>Deep Dropdown</span>
-                                        <svg>
-                                            <use href="./images/icons.svg#chevron-down"></use>
-                                        </svg>
+                                        <span class="dropdown-icon" aria-hidden="true"></span>
                                     </a>
 
                                     <ul class="deep-dropdown-menu">
-                                        <li><a href="#">Deep Dropdown 1</a></li>
-                                        <li><a href="#">Deep Dropdown 2</a></li>
-                                        <li><a href="#">Deep Dropdown 3</a></li>
-                                        <li><a href="#">Deep Dropdown 4</a></li>
-                                        <li><a href="#">Deep Dropdown 5</a></li>
+                                        <li><a href="#home">Deep Dropdown 1</a></li>
+                                        <li><a href="#home">Deep Dropdown 2</a></li>
+                                        <li><a href="#home">Deep Dropdown 3</a></li>
+                                        <li><a href="#home">Deep Dropdown 4</a></li>
+                                        <li><a href="#home">Deep Dropdown 5</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="#">Dropdown 2</a></li>
-                                <li><a href="#">Dropdown 3</a></li>
-                                <li><a href="#">Dropdown 4</a></li>
+                                <li><a href="#home">Dropdown 2</a></li>
+                                <li><a href="#home">Dropdown 3</a></li>
+                                <li><a href="#home">Dropdown 4</a></li>
                             </ul>
                         </li>
                         <li><a href="#contact">Contact</a></li>
@@ -135,11 +131,63 @@
 
                 <a href="#about" class="btn_primary">Get Started</a>
 
-                <button type="button" class="header-hamburger">
+                <!-- Hamburger Button -->
+                <a href="#mobile-menu" class="header-hamburger" aria-label="메뉴 열기">
                     <span></span>
                     <span></span>
                     <span></span>
-                </button>
+                </a>
+
+                <!-- Mobile Navigation -->
+                <nav id="mobile-menu">
+                    <a href="#header" class="menu-close" aria-label="메뉴 닫기"></a>
+
+                    <ul class="mobile-list">
+                        <li><a href="#home" class="home-link">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#blog">Blog</a></li>
+
+                        <li>
+                            <details>
+                                <summary>
+                                    Dropdown
+                                    <span class="dropdown-icon" aria-hidden="true"></span>
+                                </summary>
+
+                                <ul>
+                                    <li><a href="#">Dropdown 1</a></li>
+
+                                    <li>
+                                        <details>
+                                            <summary>
+                                                Deep Dropdown
+                                                <span class="dropdown-icon" aria-hidden="true"></span>
+                                            </summary>
+
+                                            <ul>
+                                                <li><a href="#">Deep Dropdown 1</a></li>
+                                                <li><a href="#">Deep Dropdown 2</a></li>
+                                                <li><a href="#">Deep Dropdown 3</a></li>
+                                                <li><a href="#">Deep Dropdown 4</a></li>
+                                                <li><a href="#">Deep Dropdown 5</a></li>
+                                            </ul>
+                                        </details>
+                                    </li>
+
+                                    <li><a href="#">Dropdown 2</a></li>
+                                    <li><a href="#">Dropdown 3</a></li>
+                                    <li><a href="#">Dropdown 4</a></li>
+                                </ul>
+                            </details>
+                        </li>
+
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </header>
@@ -239,28 +287,31 @@
             </p>
 
             <div class="why-us-accordion">
-                    <details name="why-us" open>
+                    <details open>
                         <summary>
-                        <span>01</span>
-                        Non consectetur a erat nam at lectus urna duis?
+                            <span>01</span>
+                            <span class="why-us-question">Non consectetur a erat nam at lectus urna duis?</span>
+                            <span class="why-us-arrow" aria-hidden="true"></span>
                         </summary>
-                    <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
+                        <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
                     </details>
 
-                    <details name="why-us">
+                    <details>
                     <summary>
                         <span>02</span>
-                        Feugiat scelerisque varius morbi enim nunc faucibus a pellentesque?
+                        <span class="why-us-question">Feugiat scelerisque varius morbi enim nunc faucibus a pellentesque?</span>
+                        <span class="why-us-arrow" aria-hidden="true"></span>
                     </summary>
                     <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
                     </details>
 
-                    <details name="why-us">
+                    <details>
                         <summary>
-                        <span>03</span>
-                        Dolor sit amet consectetur adipiscing elit pellentesque?
+                            <span>03</span>
+                            <span class="why-us-question">Dolor sit amet consectetur adipiscing elit pellentesque?</span>
+                            <span class="why-us-arrow" aria-hidden="true"></span>
                         </summary>
-                    <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
+                        <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
                     </details>
                 </div>
             </div>
@@ -1100,7 +1151,7 @@
             </div>
 
             <!-- FAQ 목록 -->
-            <div class="faq_list">
+            <div class="faq-list">
 
                 <!-- 첫 번째 질문 (open 속성 포함) -->
                 <details class="faq-item" open>

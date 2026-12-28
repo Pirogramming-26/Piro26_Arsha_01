@@ -134,6 +134,14 @@ html {
     align-items: center;
 }
 
+#header .dropdown-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("../images/header-icons/chevron-down.svg") center / contain no-repeat;
+}
+
 #header .header-logo {
     margin-right: auto;
     color: var(--color-white);
@@ -142,11 +150,6 @@ html {
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 2px;
-}
-
-#header .main-header svg {
-    width: 12px;
-    height: 12px;
 }
 
 /* Header Scroll Effect */
@@ -193,7 +196,6 @@ html {
 }
 
 #header .nav-menu > li > a:hover,
-#header .nav-menu > .active > a,
 #header .nav-menu > .dropdown:hover > a {
     color: var(--color-primary);
 }
@@ -268,16 +270,170 @@ html {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 5px;
+    gap: 5.25px;
     width: 28px;
     height: 36px;
+    transform: translateY(-1px);
 }
 
 #header .header-hamburger span {
-    width: 20px;
-    height: 2px;
+    width: 19.25px;
+    height: 1.75px;
     background-color: var(--color-white);
     border-radius: 2px;
+}
+
+/* Mobile Navigation */
+#mobile-menu {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    /* 배경 스크롤 방지 */
+    html:has(#mobile-menu:target) {
+        overflow: hidden;
+    }
+
+    /* 기존 헤더 요소 숨김 */
+    #header .container:has(#mobile-menu:target) .header-hamburger {
+        display: none;
+    }
+
+        /* 메뉴 오버레이 */
+    #header #mobile-menu {
+        display: block;
+        position: fixed;
+        inset: var(--header-preview-height) 0 0;
+        background-color: rgba(33, 37, 41, 0.8);
+        color: var(--color-text);
+        font-size: 17px;
+        z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.1s ease, visibility 0.1s ease;
+    }
+
+    /* 메뉴 활성화 */
+    #header #mobile-menu:target {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* 닫기 버튼 */
+    #mobile-menu .menu-close {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+    }
+
+    #mobile-menu .menu-close::before,
+    #mobile-menu .menu-close::after {
+        content: "";
+        position: absolute;
+        top: 21px;
+        left: 10px;
+        width: 24px;
+        height: 2px;
+        background-color: var(--color-white);
+        border-radius: 2px;
+        transform: rotate(45deg);
+    }
+
+    #mobile-menu .menu-close::after {
+        transform: rotate(-45deg);
+    }
+
+    /* 메뉴 박스 */
+    #mobile-menu .mobile-list {
+        position: absolute;
+        inset: 60px 20px 20px;
+        padding: 10px 0;
+        background-color: var(--color-white);
+        border-radius: 6px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* 메뉴 항목 */
+    #mobile-menu li a,
+    #mobile-menu summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        cursor: pointer;
+        list-style: none;
+        font-family: 'Poppins', sans-serif;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    #mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* 하위 메뉴 */
+    #mobile-menu details ul {
+        margin: 10px 20px;
+        padding: 10px 0;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 6px;
+        background-color: rgba(0, 0, 0, 0.025);
+    }
+
+    /* 드롭다운 아이콘 배경 */
+    #mobile-menu summary {
+        position: relative;
+        min-height: 50px;
+    }
+
+    #mobile-menu summary::before {
+        content: "";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: rgba(71, 178, 228, 0.1);
+        transition: background-color var(--header-transition);
+        pointer-events: none;
+    }
+
+    #mobile-menu .dropdown-icon {
+        position: relative;
+        width: 30px;
+        height: 30px;
+        margin-right: 0;
+        mask-size: 12px;
+        transition: transform var(--header-transition),
+                    color var(--header-transition);
+    }
+
+    /* 1. summary 호버 */
+    #mobile-menu summary:hover .dropdown-icon {
+        color: var(--color-primary);
+    }
+
+    /* 2. 아이콘 호버 및 3. 펼침 상태 */
+    #mobile-menu summary:has(.dropdown-icon:hover)::before,
+    #mobile-menu details[open] > summary::before {
+        background-color: var(--color-primary);
+    }
+
+    #mobile-menu summary .dropdown-icon:hover,
+    #mobile-menu details[open] > summary .dropdown-icon {
+        color: var(--color-white);
+    }
+
+    /* 펼침 시 아이콘 회전 */
+    #mobile-menu details[open] > summary .dropdown-icon {
+        transform: rotate(180deg);
+    }
 }
 
 /* Responsive */
@@ -303,6 +459,30 @@ html {
         display: flex;
         margin-right: 10px;
     }
+}
+
+/* Navigation Smooth Scroll */
+@media (prefers-reduced-motion: no-preference) {
+    html:has(section:target:is(
+        #home, #about, #services, #portfolio,
+        #team, #pricing, #blog, #contact
+    )) {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Navigation Active */
+body:not(:has(:target)) #header nav .home-link,
+body:has(#mobile-menu:target) #header nav .home-link,
+body:has(#home:target) #header nav .home-link,
+body:has(#about:target) #header nav a[href="#about"],
+body:has(#services:target) #header nav a[href="#services"],
+body:has(#portfolio:target) #header nav a[href="#portfolio"],
+body:has(#team:target) #header nav a[href="#team"],
+body:has(#pricing:target) #header nav a[href="#pricing"],
+body:has(#blog:target) #header nav a[href="#blog"],
+body:has(#contact:target) #header nav a[href="#contact"] {
+    color: var(--color-primary);
 }
 
 @media (max-width: 1024px) {
@@ -338,3 +518,4 @@ html {
         margin-right: 0;
     }
 }
+

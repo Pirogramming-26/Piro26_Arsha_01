@@ -5,18 +5,18 @@
 }
 
 .faq-list {
-  max-width: 900px;
+  max-width: 950px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
 }
 
 /* 개별 질문 카드 */
 .faq-item {
   background-color: var(--color-white);
   border-radius: 4px;
-  box-shadow: var(--shadow-blog);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -24,13 +24,13 @@
 .faq-question {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 20px 24px;
+  gap: 15px;
+  padding: 25px 24px;
   cursor: pointer;
   list-style: none;
   color: var(--color-heading);
   font-family: "Jost", sans-serif;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
   transition: color 0.3s ease;
 }
@@ -39,11 +39,6 @@
 .faq-question::-webkit-details-marker {
   display: none;
 }
-
-.faq-question:hover {
-  color: var(--color-primary);
-}
-
 /* 왼쪽 동그란 물음표 아이콘 */
 .faq-icon {
   display: inline-flex;
@@ -62,6 +57,10 @@
 /* 가운데 질문 텍스트 */
 .faq-text {
   flex: 1;
+  transition: color 0.3s ease;
+}
+.faq-text:hover {
+  color: var(--color-primary);
 }
 
 /* 오른쪽 화살표 (CSS로 꺾쇠 모양 제작) */
@@ -69,9 +68,9 @@
   width: 8px;
   height: 8px;
   flex-shrink: 0;
-  border-right: 2px solid var(--color-heading);
-  border-bottom: 2px solid var(--color-heading);
-  transform: rotate(45deg);
+  border-right: 1.5px solid var(--color-heading);
+  border-bottom: 1.5px solid var(--color-heading);
+  transform: rotate(-45deg);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 .faq-arrow:hover {
@@ -84,16 +83,26 @@
 }
 
 .faq-item[open] .faq-arrow {
-  transform: rotate(-45deg);
+  transform: rotate(45deg);
   border-color: var(--color-primary);
 }
 
 /* 답변 영역 */
+/* 닫혀 있을 때 */
 .faq-answer {
-  padding: 0 24px 20px 58px;
+  padding: 0 24px 0 58px;
   color: var(--color-text);
-  font-size: 15px;
-  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 1.5s ease, opacity 1.5s ease, padding 1.5s ease;
+}
+
+/* 열렸을 때 */
+.faq-item[open] .faq-answer {
+  padding: 0 24px 20px 58px;
+  max-height: 500px;
+  opacity: 1;
 }
 
 .faq-answer p {
@@ -145,37 +154,37 @@
     }
 }
 
-/* ==============================
-   FAQ 반응형 (태블릿 / 모바일)
+/* FAQ 반응형 (태블릿 / 모바일) */
+
 @media (max-width: 768px) {
-  .faq_list {
+  .faq-list {
     gap: 12px;
   }
-
-  .faq_question {
+ .faq-question {
     padding: 16px 18px;
     font-size: 15px;
     gap: 10px;
   }
 
-  .faq_answer {
+  .faq-answer {
     padding: 0 18px 16px 50px;
     font-size: 14px;
   }
 }
+
 @media (max-width: 480px) {
-  .faq_question {
+  .faq-question {
     padding: 14px 14px;
     font-size: 14px;
   }
 
-  .faq_icon {
+  .faq-icon {
     width: 20px;
     height: 20px;
     font-size: 12px;
   }
 
-  .faq_answer {
+  .faq-answer {
     padding: 0 14px 14px 44px;
   }
 }
