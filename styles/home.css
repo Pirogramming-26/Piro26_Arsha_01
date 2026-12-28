@@ -682,14 +682,15 @@
     display: flex;
     flex-direction: column;
     background-color: var(--color-white);
-    box-shadow: var(--shadow-work-process);
-    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(68, 68, 68, 0.08);
+    border-radius: 20px;
     overflow: hidden;
     transition: translate 0.3s, box-shadow 0.3s;
 }
 
 .process-image {
     height: 280px;
+    flex-shrink: 0;
     overflow: hidden;
 }
 
@@ -698,7 +699,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s;
+    transition: transform 0.6s;
 }
 
 .process-content {
@@ -711,17 +712,19 @@
 
 .process-number {
     position: absolute;
-    top: -25px;
+    top: -30px;
     left: 30px;
-    width: 55px;
-    height:55px;
+    width: 60px;
+    height: 60px;
+    font-family: jost;
     background-color: var(--color-primary);
     color: var(--color-white);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 23px;
+    font-size: 24px;
+    line-height: 1.5;
     font-weight: 700;
 }
 
@@ -729,42 +732,40 @@
     color: var(--color-heading);
     font-size: 24px;
     font-weight: 700;
+    line-height: 1.2;
     margin-bottom: 15px;
 }
 
 .process-content p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--color-text);
-    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(68, 68, 68, 0.8);
+    margin-bottom: 25px;
 }
 
 .process-list {
-    margin-top: auto;
+    margin-top: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
 .process-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 27px;
     font-size: 14px;
-    position: relative;
-    padding-left: 28px;
-    margin-bottom: 0;
-    min-height: 24px;
-    color: var(--color-text);
+    color: rgba(68, 68, 68, 0.85);
 }
 
 .process-list li::before {
     content: "";
-    position: absolute;
-    left: 0;
-    top: 0.75em;
-    transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
-    background: url('../images/img-home/check1.png') no-repeat center;
-    background-size: contain;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+    mask: url('../images/img-home/check-circle.svg') no-repeat center / contain;
 }
 
 .process-card:hover {
@@ -776,7 +777,7 @@
     transform: scale(1.15);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1199.98px) {
     .process-image {
         height: 240px;
     }
@@ -790,11 +791,14 @@
     }
 }
 
-
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
     .process-grid {
         grid-template-columns: 1fr;
-        gap: 48px;
+        row-gap: 48px;
+    }
+
+    .process-card {
+        padding-bottom: 30px;
     }
 
     .process-image {
@@ -816,6 +820,11 @@
     .process-content h3 {
         font-size: 20px;
         margin-bottom: 12px;
+    }
+
+    .process-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
     }
 }
 
