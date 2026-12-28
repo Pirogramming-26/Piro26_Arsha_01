@@ -467,8 +467,8 @@
 
 .skills-description {
     font-style: italic;
-    color: var(--color-text);
-    margin-bottom: 24px;
+    color: color(srgb 0.266667 0.266667 0.266667 / 0.7);
+    margin-bottom: 16px;
 }
 
 .skill {
@@ -478,9 +478,10 @@
 .skill-label {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-family: 'jost';
+    font-size: 12px;
     font-weight: 600;
-    color: var(--color-heading);
+    color: var(--color-text);
     margin-bottom: 6px;
 }
 
