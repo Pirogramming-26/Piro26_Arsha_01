@@ -127,7 +127,7 @@
 /* Clients */
 #clients {
     background-color: var(--color-background);
-    padding: 20px 0;
+    padding: 22px 0;
 }
 
 .clients-container {
@@ -135,45 +135,47 @@
 }
 
 .clients-track {
-    display: flex;
-    align-items: center;
-}
-
-.clients-track img {
-    width: calc(100% / 6);
-    flex-shrink: 0;
-    height: 48px;
-    padding: 0 30px;
-    object-fit: contain;
-}
-
-@media (max-width: 991px) {
-    .clients-track img {
-        width: calc(100% / 4);
-    }
-}
-
-@media (max-width: 576px) {
-    .clients-track img {
-        width: calc(100% / 2);
-    }
-}
-
-.clients-track {
     --visible: 6;
-
+    --gap: 120px;
     display: flex;
     align-items: center;
+    margin: 0 calc(var(--gap)/-2);
     animation: clientSlide 24s linear infinite;
 }
 
 .clients-track img {
-    width: calc(100% / var(--visible));
+    width: calc(100%/var(--visible));
     flex-shrink: 0;
-    height: 38px;
-    padding: 0 60px;
-    object-fit: contain;
+    height: auto;
+    padding: 0 calc(var(--gap)/2 + 10px);
     transition: transform 0.3s ease;
+}
+
+@media (max-width: 1199px) {
+    .clients-track {
+        --visible: 5;
+    }
+}
+
+@media (max-width: 991px) {
+    .clients-track {
+        --visible: 4;
+        --gap: 80px;
+    }
+}
+
+@media (max-width: 639px) {
+    .clients-track {
+        --visible: 3;
+        --gap: 60px;
+    }
+}
+
+@media (max-width: 479px) {
+    .clients-track {
+        --visible: 2;
+        --gap: 40px;
+    }
 }
 
 .clients-track img:hover {
