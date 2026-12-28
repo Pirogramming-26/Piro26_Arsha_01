@@ -178,6 +178,13 @@
     }
 }
 
+@media (max-width: 319px) {
+    .clients-track {
+        --visible: 1;
+        --gap: 0px;
+    }
+}
+
 .clients-track img:hover {
     transform: scale(1.15);
 }
