@@ -85,6 +85,7 @@
     border-radius: 25px;
     color: black;
     transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
 }
 
 .portfolio .portfolio-tabs label[for="portfolio-all"] {}
@@ -219,7 +220,7 @@
     left: 0;
     right: 0;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.85);
     opacity: 0;
     visibility: hidden;
     transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
@@ -254,11 +255,15 @@
     mask-repeat: no-repeat;
     mask-position: center;
     margin: 0 3px;
+    transition: background 0.3s;
 
 }
 
 .portfolio .portfolio-img-bar-icon a.portfolio-img-bar-icon1 {
     mask-image: url(../images/img-portfolio/portfolio-icon-zoom.png);
+}
+.portfolio .portfolio-img-bar .portfolio-img-bar-icon a:hover {
+    background: var(--color-primary);
 }
 
 .portfolio .portfolio-img-bar-icon a.portfolio-img-bar-icon2 {
