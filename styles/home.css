@@ -366,9 +366,10 @@
 }
 
 .why-us-accordion summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
+    display: block;
+    padding-right: 30px;
+    line-height: 24px;
     list-style: none;
     cursor: pointer;
     font-family: 'Jost', sans-serif;
@@ -399,8 +400,21 @@
     transition: transform 0.3s;
 }
 
+.why-us-accordion summary::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 10px;
+    height: 10px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.3s;
+}
+
 .why-us-accordion details[open] summary::after {
-    transform: rotate(-135deg);
+    transform: rotate(45deg);
 }
 
 .why-us-accordion summary:hover,
@@ -446,6 +460,22 @@
     to {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+        .why-us-accordion details::details-content {
+            interpolate-size: allow-keywords;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease-in-out,
+                        content-visibility 0.3s allow-discrete;
+        }
+
+        .why-us-accordion details[open]::details-content {
+            height: auto;
+        }
     }
 }
 
