@@ -196,7 +196,6 @@ html {
 }
 
 #header .nav-menu > li > a:hover,
-#header .nav-menu > .active > a,
 #header .nav-menu > .dropdown:hover > a {
     color: var(--color-primary);
 }
@@ -408,7 +407,6 @@ html {
         transition: transform var(--header-transition);
     }
 
-    #mobile-menu .active a,
     #mobile-menu li a:hover,
     #mobile-menu summary:hover,
     #mobile-menu details[open] > summary {
@@ -448,6 +446,29 @@ html {
         display: flex;
         margin-right: 10px;
     }
+}
+
+/* Navigation Smooth Scroll */
+@media (prefers-reduced-motion: no-preference) {
+    html:has(section:target:is(
+        #home, #about, #services, #portfolio,
+        #team, #pricing, #blog, #contact
+    )) {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Navigation Active */
+body:not(:has(:target)) #header nav .home-link,
+body:has(#home:target) #header nav .home-link,
+body:has(#about:target) #header nav a[href="#about"],
+body:has(#services:target) #header nav a[href="#services"],
+body:has(#portfolio:target) #header nav a[href="#portfolio"],
+body:has(#team:target) #header nav a[href="#team"],
+body:has(#pricing:target) #header nav a[href="#pricing"],
+body:has(#blog:target) #header nav a[href="#blog"],
+body:has(#contact:target) #header nav a[href="#contact"] {
+    color: var(--color-primary);
 }
 
 @media (max-width: 1024px) {
