@@ -134,6 +134,12 @@ html {
     align-items: center;
 }
 
+#header .main-header svg {
+    width: 20px;
+    height: 20px;
+    margin-inline: -4px;
+}
+
 #header .header-logo {
     margin-right: auto;
     color: var(--color-white);
@@ -142,12 +148,6 @@ html {
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 2px;
-}
-
-#header .desktop-menu svg {
-    width: 20px;
-    height: 20px;
-    margin-inline: -4px;
 }
 
 /* Header Scroll Effect */
